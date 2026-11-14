@@ -1,0 +1,58 @@
+services:
+  db-container:
+    build: ./DB
+    container_name: db-container
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - my-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pYOUR_DB_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis-container:
+    build: ./REDIS
+    container_name: redis-container
+    ports:
+      - "6379:6379"
+    networks:
+      - my-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  bn-container:
+    build: ./BN
+    container_name: bn-container
+    ports:
+      - "8080:8080"
+    depends_on:
+      db-container:
+        condition: service_healthy
+      redis-container:
+        condition: service_healthy
+    networks:
+      - my-network
+
+  fn-container:
+    build: ./FN
+    container_name: fn-container
+    ports:
+      - "3000:80"
+    depends_on:
+      - bn-container
+    networks:
+      - my-network
+
+networks:
+  my-network:
+    driver: bridge
+
+volumes:
+  db-data:

@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MOSS — 쇼핑몰 디자인 Mockups</title>
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --paper-raised:#F6F6F2;
+    --ink:#1B1D18;
+    --ink-soft:#63665A;
+    --moss:#47563E;
+    --moss-soft:#A9B49B;
+    --moss-bg:#E9ECE3;
+    --stone:#E3E0D3;
+    --stone-deep:#8C8674;
+    --danger:#8C4A3A;
+    --font-display:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+    --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --font-mono:'SF Mono','JetBrains Mono','Courier New',monospace;
+    --radius:3px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#15160F;
+      --paper-raised:#1E2017;
+      --ink:#ECEAE0;
+      --ink-soft:#A7A99B;
+      --moss:#96A985;
+      --moss-soft:#3A4630;
+      --moss-bg:#2A3323;
+      --stone:#3B3D31;
+      --stone-deep:#57594A;
+      --danger:#C98F7C;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#15160F; --paper-raised:#1E2017; --ink:#ECEAE0; --ink-soft:#A7A99B;
+    --moss:#96A985; --moss-soft:#3A4630; --moss-bg:#2A3323; --stone:#3B3D31; --stone-deep:#57594A; --danger:#C98F7C;
+  }
+  :root[data-theme="light"]{
+    --paper:#FFFFFF; --paper-raised:#F6F6F2; --ink:#1B1D18; --ink-soft:#63665A;
+    --moss:#47563E; --moss-soft:#A9B49B; --moss-bg:#E9ECE3; --stone:#E3E0D3; --stone-deep:#8C8674; --danger:#8C4A3A;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--font-display); font-weight:500; text-wrap:balance; margin:0;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  ::selection{background:var(--moss-soft); color:var(--ink);}
+  :focus-visible{outline:2px solid var(--moss); outline-offset:2px;}
+
+  .proto-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:10px 24px; border-bottom:1px dashed var(--stone-deep);
+    background:var(--paper-raised);
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+    color:var(--ink-soft);
+    position:sticky; top:0; z-index:20; flex-wrap:wrap;
+  }
+  .proto-label{text-transform:uppercase;}
+  .proto-tabs{display:flex; gap:4px; flex-wrap:wrap;}
+  .proto-tab{
+    background:transparent; border:1px solid var(--stone-deep); border-radius:var(--radius);
+    color:var(--ink-soft); padding:6px 12px; font-size:11px; font-family:var(--font-mono);
+    cursor:pointer; transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .proto-tab:hover{border-color:var(--moss); color:var(--ink);}
+  .proto-tab.active{background:var(--ink); border-color:var(--ink); color:var(--paper);}
+
+  .sitenav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 40px; border-bottom:1px solid var(--stone);
+    max-width:1160px; margin:0 auto;
+  }
+  .wordmark{font-family:var(--font-display); font-size:22px; letter-spacing:.14em;}
+  .navlinks{display:flex; gap:28px; font-size:14px;}
+  .navlinks a{text-decoration:none; padding-bottom:2px; border-bottom:1px solid transparent; transition:border-color .15s ease;}
+  .navlinks a:hover{border-color:var(--ink);}
+  .navicons{display:flex; align-items:center; gap:18px;}
+  .icon-btn{background:none; border:none; color:var(--ink); cursor:pointer; padding:4px; position:relative; display:flex;}
+  .badge{
+    position:absolute; top:-4px; right:-6px; background:var(--moss); color:var(--paper);
+    font-family:var(--font-mono); font-size:10px; width:15px; height:15px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  main{max-width:1160px; margin:0 auto; padding:0 40px 96px;}
+  .screen{display:none; animation:fade .35s ease;}
+  .screen.active{display:block;}
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+  @media (prefers-reduced-motion: reduce){ .screen{animation:none;} }
+
+  .kicker{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-soft); margin:0 0 14px;
+  }
+  .btn-primary{
+    background:var(--moss); color:var(--paper); border:none; border-radius:var(--radius);
+    padding:13px 26px; font-size:14px; letter-spacing:.02em; cursor:pointer;
+    transition:opacity .15s ease, transform .1s ease;
+  }
+  .btn-primary:hover{opacity:.88;}
+  .btn-primary:active{transform:scale(.98);}
+  .btn-primary:disabled{opacity:.4; cursor:default;}
+  .link-quiet{font-size:14px; text-decoration:none; border-bottom:1px solid var(--stone-deep); padding-bottom:2px;}
+  .link-quiet:hover{border-color:var(--ink);}
+
+  /* --- Home --- */
+  .hero{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+    padding:72px 0 88px; border-bottom:1px solid var(--stone);
+  }
+  .hero h1{font-size:44px; line-height:1.18; margin:0 0 22px;}
+  .lede{color:var(--ink-soft); font-size:16px; max-width:38ch; margin:0 0 32px;}
+  .hero-swatch{
+    aspect-ratio:4/5; border-radius:var(--radius); display:flex; align-items:center; justify-content:center;
+  }
+  .swatch-ink{background:var(--ink); color:var(--paper);}
+  .swatch-sage{background:#B7C0A6; color:#33392A;}
+  .swatch-oat{background:#DDD6C4; color:#4A4534;}
+  .swatch-clay{background:#C9AC92; color:#4A3223;}
+  .swatch-stone{background:var(--stone); color:#4A4A40;}
+  :root[data-theme="dark"] .swatch-sage, @media (prefers-color-scheme: dark){ }
+  .mark{width:34%; opacity:.9;}
+
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; padding:56px 0 28px;}
+  .section-head h2{font-size:22px;}
+
+  .product-grid{
+    display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:28px 22px;
+  }
+  .product-grid.dense{grid-template-columns:repeat(4, minmax(0,1fr)); gap:32px 22px; padding-top:8px;}
+  .p-card{cursor:pointer;}
+  .p-media{
+    aspect-ratio:3/4; border-radius:var(--radius); display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px; transition:transform .18s ease;
+    border:1px solid transparent;
+  }
+  .p-card:hover .p-media{transform:translateY(-3px); border-color:var(--stone-deep);}
+  .p-name{font-size:14px; margin:0 0 4px;}
+  .p-price{font-family:var(--font-mono); font-size:13px; color:var(--ink-soft);}
+  .p-colors{display:flex; gap:5px; margin-top:8px;}
+  .dot{width:10px; height:10px; border-radius:50%; border:1px solid var(--stone-deep);}
+
+  .statement-band{
+    margin-top:88px; padding:56px 0; border-top:1px solid var(--stone); border-bottom:1px solid var(--stone);
+    text-align:center;
+  }
+  .statement{font-family:var(--font-display); font-size:22px; max-width:52ch; margin:0 auto; line-height:1.5;}
+  .statement span{display:block; font-family:var(--font-body); font-size:14px; color:var(--ink-soft); margin-top:10px;}
+
+  /* --- List --- */
+  .list-head{padding:56px 0 28px; border-bottom:1px solid var(--stone); margin-bottom:32px;}
+  .list-head h1{font-size:34px; margin:6px 0;}
+  .count{color:var(--ink-soft); font-size:14px; font-family:var(--font-mono);}
+  .filter-row{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;}
+  .pill{
+    border:1px solid var(--stone-deep); border-radius:100px; background:transparent; color:var(--ink);
+    padding:7px 16px; font-size:13px; cursor:pointer; transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .pill:hover{border-color:var(--ink);}
+  .pill.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .sort-select{
+    margin-left:auto; border:1px solid var(--stone-deep); border-radius:var(--radius); background:var(--paper-raised);
+    color:var(--ink); font-size:13px; padding:7px 12px;
+  }
+
+  /* --- Detail --- */
+  .detail-layout{display:grid; grid-template-columns:1.1fr 1fr; gap:64px; padding:48px 0 0;}
+  .detail-media-main{aspect-ratio:4/5; border-radius:var(--radius); display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+  .thumbrow{display:flex; gap:10px;}
+  .thumb{width:64px; aspect-ratio:1; border-radius:var(--radius); display:flex; align-items:center; justify-content:center; cursor:pointer; border:1px solid transparent;}
+  .thumb.active{border-color:var(--ink);}
+  .detail-info h1{font-size:30px; margin:2px 0 10px;}
+  .price-lg{font-family:var(--font-mono); font-size:18px; margin:0 0 24px;}
+  .desc{color:var(--ink-soft); font-size:15px; max-width:44ch; margin:0 0 32px;}
+  .option-group{margin-bottom:28px;}
+  .option-label{display:flex; justify-content:space-between; font-size:13px; margin-bottom:12px;}
+  .option-label .sel{color:var(--ink-soft);}
+  .swatch-row{display:flex; gap:10px;}
+  .cdot{width:26px; height:26px; border-radius:50%; cursor:pointer; border:2px solid transparent; box-shadow:0 0 0 1px var(--stone-deep) inset;}
+  .cdot.active{border-color:var(--ink);}
+  .size-row{display:flex; gap:8px;}
+  .size-pill{
+    width:44px; height:40px; border:1px solid var(--stone-deep); border-radius:var(--radius); background:transparent;
+    color:var(--ink); font-size:13px; cursor:pointer; transition:background .15s ease,color .15s ease;
+  }
+  .size-pill:hover{border-color:var(--ink);}
+  .size-pill.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .size-pill:disabled{opacity:.3; cursor:not-allowed; text-decoration:line-through;}
+  .qty-row{display:flex; align-items:center; gap:18px; margin-bottom:20px;}
+  .stepper{display:flex; align-items:center; border:1px solid var(--stone-deep); border-radius:var(--radius);}
+  .stepper button{background:none; border:none; width:34px; height:38px; font-size:15px; cursor:pointer; color:var(--ink);}
+  .stepper span{width:30px; text-align:center; font-family:var(--font-mono); font-size:14px;}
+  .accordion{border-top:1px solid var(--stone); margin-top:12px;}
+  .accordion details{border-bottom:1px solid var(--stone); padding:16px 0;}
+  .accordion summary{cursor:pointer; font-size:14px; list-style:none; display:flex; justify-content:space-between;}
+  .accordion summary::-webkit-details-marker{display:none;}
+  .accordion summary::after{content:"+"; font-family:var(--font-mono);}
+  .accordion details[open] summary::after{content:"–";}
+  .accordion p{color:var(--ink-soft); font-size:14px; margin:14px 0 0; max-width:48ch;}
+
+  /* --- Cart --- */
+  #cart h1{font-size:32px; padding:56px 0 36px;}
+  .cart-layout{display:grid; grid-template-columns:1.5fr 1fr; gap:56px; align-items:start;}
+  .cart-item{display:grid; grid-template-columns:88px 1fr auto; gap:18px; padding:22px 0; border-bottom:1px solid var(--stone); align-items:center;}
+  .ci-media{width:88px; aspect-ratio:3/4; border-radius:var(--radius); display:flex; align-items:center; justify-content:center;}
+  .ci-name{font-size:15px; margin:0 0 4px;}
+  .ci-meta{color:var(--ink-soft); font-size:13px; margin:0 0 12px;}
+  .ci-remove{background:none; border:none; color:var(--ink-soft); font-size:12px; cursor:pointer; text-decoration:underline; padding:0;}
+  .ci-price{font-family:var(--font-mono); font-size:14px; text-align:right; white-space:nowrap;}
+  .card{background:var(--paper-raised); border:1px solid var(--stone); border-radius:var(--radius); padding:26px;}
+  .sum-row{display:flex; justify-content:space-between; font-size:14px; padding:8px 0; color:var(--ink-soft);}
+  .sum-row.total{color:var(--ink); font-size:16px; font-family:var(--font-mono); border-top:1px solid var(--stone); margin-top:8px; padding-top:16px;}
+  .promo{display:flex; gap:8px; margin:18px 0;}
+  .promo input{
+    flex:1; border:1px solid var(--stone-deep); border-radius:var(--radius); background:transparent; color:var(--ink);
+    padding:10px 12px; font-size:13px;
+  }
+  .promo button{border:1px solid var(--stone-deep); background:transparent; color:var(--ink); border-radius:var(--radius); padding:0 16px; cursor:pointer;}
+  .cart-summary .btn-primary{width:100%; margin-top:10px;}
+
+  @media (max-width: 760px){
+    .hero{grid-template-columns:1fr; padding:48px 0;}
+    .product-grid, .product-grid.dense{grid-template-columns:repeat(2,1fr);}
+    .detail-layout, .cart-layout{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .sitenav, main{padding-left:20px; padding-right:20px;}
+    .auth-wrap{padding:56px 0;}
+  }
+
+  /* --- Auth (login) --- */
+  .auth-wrap{display:flex; justify-content:center; padding:96px 0;}
+  .auth-card{width:100%; max-width:380px; text-align:center;}
+  .auth-card .wordmark{display:block; text-align:center; margin-bottom:8px;}
+  .auth-lede{color:var(--ink-soft); font-size:14px; margin:0 0 36px;}
+  .field-group{text-align:left; margin-bottom:16px;}
+  .field-group label{display:block; font-size:13px; color:var(--ink-soft); margin-bottom:6px;}
+  .field-group input{
+    width:100%; border:1px solid var(--stone-deep); border-radius:var(--radius); background:transparent;
+    color:var(--ink); padding:11px 12px; font-size:14px;
+  }
+  .field-group input:focus-visible{outline:2px solid var(--moss); outline-offset:1px;}
+  .field-row-between{display:flex; justify-content:space-between; align-items:center; font-size:13px; margin:6px 0 24px;}
+  .check-row{display:flex; align-items:center; gap:6px; color:var(--ink-soft);}
+  .auth-card .btn-primary{width:100%; margin-bottom:20px;}
+  .auth-divider{display:flex; align-items:center; gap:12px; color:var(--ink-soft); font-size:12px; margin:24px 0;}
+  .auth-divider::before, .auth-divider::after{content:""; flex:1; height:1px; background:var(--stone);}
+  .auth-foot{font-size:14px; color:var(--ink-soft);}
+
+  /* --- Logout modal --- */
+  .modal-scrim{
+    background:rgba(27,29,24,.45); border-radius:var(--radius); min-height:420px;
+    display:flex; align-items:center; justify-content:center; margin:48px 0;
+  }
+  :root[data-theme="dark"] .modal-scrim, @media (prefers-color-scheme: dark){ .modal-scrim{ background:rgba(0,0,0,.55); } }
+  .modal-card{
+    width:100%; max-width:340px; background:var(--paper-raised); border-radius:var(--radius);
+    padding:32px 28px; text-align:center;
+  }
+  .modal-card h2{font-size:19px; margin:0 0 10px;}
+  .modal-card p{color:var(--ink-soft); font-size:14px; margin:0 0 26px;}
+  .modal-actions{display:flex; gap:10px;}
+  .btn-ghost{
+    flex:1; background:transparent; border:1px solid var(--stone-deep); color:var(--ink); border-radius:var(--radius);
+    padding:12px; font-size:14px; cursor:pointer;
+  }
+  .btn-ghost:hover{border-color:var(--ink);}
+  .modal-actions .btn-primary{flex:1; margin:0; background:var(--danger);}
+
+  /* --- Style guide --- */
+  .guide-block{padding:48px 0; border-bottom:1px solid var(--stone);}
+  .guide-block:first-child{padding-top:56px;}
+  .guide-block h2{font-size:22px; margin-bottom:24px;}
+  .swatch-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px;}
+  .swatch-chip{aspect-ratio:1.6; border-radius:var(--radius); border:1px solid var(--stone); margin-bottom:10px;}
+  .swatch-name{font-size:13px; margin:0;}
+  .swatch-hex{font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); margin:2px 0 0;}
+  .type-row{display:flex; align-items:baseline; gap:24px; padding:20px 0; border-bottom:1px solid var(--stone);}
+  .type-row:last-child{border-bottom:none;}
+  .type-meta{width:150px; flex-shrink:0; font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); line-height:1.5;}
+  .type-sample-display{font-family:var(--font-display); font-size:32px;}
+  .type-sample-h2{font-family:var(--font-display); font-size:22px;}
+  .type-sample-body{font-family:var(--font-body); font-size:16px; max-width:46ch;}
+  .type-sample-kicker{font-family:var(--font-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);}
+  .type-sample-mono{font-family:var(--font-mono); font-size:16px;}
+  .layout-frame{border:1px dashed var(--stone-deep); border-radius:var(--radius); padding:20px;}
+  .layout-frame-label{font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin:0 0 14px;}
+  .grid-demo{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px;}
+  .grid-demo-cell{aspect-ratio:3/4; background:var(--moss-bg); border-radius:var(--radius); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:11px; color:var(--ink-soft);}
+  .grid-demo.mobile{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:280px;}
+  .spacing-demo{display:flex; align-items:flex-end; gap:12px; margin-top:8px;}
+  .spacing-bar{background:var(--moss); border-radius:2px; width:28px;}
+  .spacing-demo-label{font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); text-align:center; margin-top:6px;}
+
+  /* --- Admin --- */
+  .admin-head{display:flex; align-items:center; justify-content:space-between; padding:56px 0 28px; border-bottom:1px solid var(--stone); margin-bottom:24px;}
+  .role-badge{
+    display:inline-flex; align-items:center; gap:6px; background:var(--moss-bg); color:var(--moss);
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.04em; padding:5px 12px; border-radius:100px; margin-bottom:12px;
+  }
+  .admin-table{width:100%; border-collapse:collapse;}
+  .admin-table th{
+    text-align:left; font-size:12px; font-family:var(--font-mono); color:var(--ink-soft); font-weight:400;
+    text-transform:uppercase; letter-spacing:.04em; padding:0 0 12px; border-bottom:1px solid var(--stone-deep);
+  }
+  .admin-table td{padding:14px 0; border-bottom:1px solid var(--stone); font-size:14px; vertical-align:middle;}
+  .admin-thumb{width:44px; height:56px; border-radius:var(--radius); overflow:hidden; background:var(--paper-raised);}
+  .admin-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .admin-name-cell{display:flex; align-items:center; gap:14px;}
+  .stock-chip{font-family:var(--font-mono); font-size:12px; color:var(--ink-soft);}
+  .stock-chip.low{color:var(--danger);}
+  .row-actions{display:flex; gap:8px; justify-content:flex-end;}
+  .row-actions button{
+    background:none; border:1px solid var(--stone-deep); border-radius:var(--radius); color:var(--ink);
+    font-size:12px; padding:6px 12px; cursor:pointer;
+  }
+  .row-actions button:hover{border-color:var(--ink);}
+  .row-actions .danger-text{color:var(--danger); border-color:var(--danger);}
+
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px 24px; padding:8px 0 32px;}
+  .form-grid .span-2{grid-column:1 / -1;}
+  .form-grid label{display:block; font-size:13px; color:var(--ink-soft); margin-bottom:6px;}
+  .form-grid input, .form-grid select, .form-grid textarea{
+    width:100%; border:1px solid var(--stone-deep); border-radius:var(--radius); background:transparent;
+    color:var(--ink); padding:10px 12px; font-size:14px; font-family:var(--font-body);
+  }
+  .form-grid textarea{resize:vertical; min-height:88px;}
+  .form-actions{display:flex; gap:10px; padding-top:8px; border-top:1px solid var(--stone);}
+  .form-actions .btn-primary{flex:0 0 auto;}
+  .chip-input-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
+  .chip-input-row .pill{font-size:12px; padding:5px 12px;}
+
+  .denied-wrap{padding:120px 0; text-align:center;}
+  .denied-mark{
+    width:56px; height:56px; margin:0 auto 24px; border-radius:50%; border:1px solid var(--stone-deep);
+    display:flex; align-items:center; justify-content:center; color:var(--danger);
+  }
+  .denied-wrap h1{font-size:24px; margin-bottom:10px;}
+  .denied-wrap p{color:var(--ink-soft); font-size:14px; margin:0 0 28px;}
+
+  .checkout-layout{display:grid; grid-template-columns:1.4fr 1fr; gap:56px; align-items:start; padding:48px 0 0;}
+  @media (max-width:760px){ .checkout-layout{grid-template-columns:1fr;} .form-grid{grid-template-columns:1fr;} }
+  .checkout-section{margin-bottom:36px;}
+  .checkout-section h3{font-size:16px; margin-bottom:16px;}
+  .radio-card{
+    display:flex; align-items:center; gap:10px; border:1px solid var(--stone-deep); border-radius:var(--radius);
+    padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:14px;
+  }
+  .radio-card.active{border-color:var(--ink); background:var(--paper-raised);}
+  .radio-dot{width:16px; height:16px; border-radius:50%; border:1px solid var(--stone-deep); flex-shrink:0; position:relative;}
+  .radio-card.active .radio-dot::after{content:""; position:absolute; inset:3px; background:var(--ink); border-radius:50%;}
+  .order-line{display:flex; justify-content:space-between; font-size:13px; padding:6px 0; color:var(--ink-soft);}
+  .order-complete{text-align:center; padding:96px 0;}
+  .order-complete .denied-mark{color:var(--moss); border-color:var(--moss);}
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <span class="proto-label">MOSS — 쇼핑몰 디자인 Mockups · 2026 Calm UI</span>
+  <div class="proto-tabs" role="tablist">
+    <button class="proto-tab active" data-target="home">홈</button>
+    <button class="proto-tab" data-target="list">상품 목록</button>
+    <button class="proto-tab" data-target="detail">상품 상세</button>
+    <button class="proto-tab" data-target="cart">장바구니</button>
+    <button class="proto-tab" data-target="login">로그인</button>
+    <button class="proto-tab" data-target="logout">로그아웃</button>
+    <button class="proto-tab" data-target="checkout">결제</button>
+    <button class="proto-tab" data-target="admin-list">관리자 상품목록</button>
+    <button class="proto-tab" data-target="admin-new">상품 등록</button>
+    <button class="proto-tab" data-target="admin-edit">상품 수정</button>
+    <button class="proto-tab" data-target="denied">접근 권한 없음</button>
+    <button class="proto-tab" data-target="layout">기본 레이아웃</button>
+    <button class="proto-tab" data-target="styleguide">스타일 가이드</button>
+  </div>
+</div>
+
+<header class="sitenav">
+  <div class="wordmark">MOSS</div>
+  <nav class="navlinks">
+    <a href="#">신상</a>
+    <a href="#">우먼즈</a>
+    <a href="#">맨즈</a>
+    <a href="#">오브제</a>
+    <a href="#">아카이브</a>
+  </nav>
+  <div class="navicons">
+    <button class="icon-btn" aria-label="검색">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="장바구니, 상품 2개">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="badge">2</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section class="screen active" id="home">
+    <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">MOSS 쇼핑몰 홈 화면 Mockups</h2>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="kicker">2026 S/S Collection</p>
+        <h1>일상에 필요한<br>만큼만 짓습니다.</h1>
+        <p class="lede">유행이 아니라 태도를 만듭니다. 오래 입을 수 있는 다섯 벌, 그것으로 충분합니다.</p>
+        <button class="btn-primary">컬렉션 보기</button>
+      </div>
+      <div class="hero-swatch swatch-ink">
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1"/><line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="1"/></svg>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>이번 주 신상</h2>
+      <a class="link-quiet" href="#">전체 보기 →</a>
+    </div>
+    <div class="product-grid">
+      <div class="p-card">
+        <div class="p-media swatch-sage"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,15 85,85 15,85" fill="none" stroke="currentColor" stroke-width="1"/></svg></div>
+        <p class="p-name">롱 울 코트</p>
+        <p class="p-price">₩428,000</p>
+        <div class="p-colors"><span class="dot" style="background:#2B2E26"></span><span class="dot" style="background:#B7C0A6"></span><span class="dot" style="background:#CFCABB"></span></div>
+      </div>
+      <div class="p-card">
+        <div class="p-media swatch-oat"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 L80 70 M80 30 L20 70" stroke="currentColor" stroke-width="1"/></svg></div>
+        <p class="p-name">코튼 셔츠</p>
+        <p class="p-price">₩98,000</p>
+        <div class="p-colors"><span class="dot" style="background:#DDD6C4"></span><span class="dot" style="background:#1B1D18"></span></div>
+      </div>
+      <div class="p-card">
+        <div class="p-media swatch-clay"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M15 70 A35 35 0 0 1 85 70" fill="none" stroke="currentColor" stroke-width="1"/></svg></div>
+        <p class="p-name">와이드 팬츠</p>
+        <p class="p-price">₩142,000</p>
+        <div class="p-colors"><span class="dot" style="background:#C9AC92"></span><span class="dot" style="background:#2B2E26"></span></div>
+      </div>
+      <div class="p-card">
+        <div class="p-media swatch-stone"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="50" r="4" fill="currentColor"/><circle cx="50" cy="50" r="4" fill="currentColor"/><circle cx="65" cy="50" r="4" fill="currentColor"/></svg></div>
+        <p class="p-name">캔버스 토트백</p>
+        <p class="p-price">₩76,000</p>
+        <div class="p-colors"><span class="dot" style="background:#CFCABB"></span></div>
+      </div>
+    </div>
+
+    <div class="statement-band">
+      <p class="statement">"재고를 남기지 않는 방식으로 만듭니다."
+        <span>하나의 컬렉션, 한 시즌 — 그 이상 찍지 않습니다.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- LIST -->
+  <section class="screen" id="list">
+    <div class="list-head">
+      <p class="kicker">우먼즈</p>
+      <h1>아우터</h1>
+      <p class="count">24개 상품</p>
+    </div>
+    <div class="filter-row">
+      <button class="pill active">전체</button>
+      <button class="pill">사이즈</button>
+      <button class="pill">컬러</button>
+      <button class="pill">가격대</button>
+      <button class="pill">소재</button>
+      <select class="sort-select"><option>추천순</option><option>신상순</option><option>낮은 가격순</option></select>
+    </div>
+    <div class="product-grid dense">
+      <div class="p-card"><div class="p-media swatch-sage"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,15 85,85 15,85" fill="none" stroke="currentColor" stroke-width="1"/></svg></div><p class="p-name">롱 울 코트</p><p class="p-price">₩428,000</p></div>
+      <div class="p-card"><div class="p-media swatch-ink"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1"/></svg></div><p class="p-name">더블 트렌치</p><p class="p-price">₩356,000</p></div>
+      <div class="p-card"><div class="p-media swatch-oat"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 L80 70 M80 30 L20 70" stroke="currentColor" stroke-width="1"/></svg></div><p class="p-name">숏 퀄티드 재킷</p><p class="p-price">₩212,000</p></div>
+      <div class="p-card"><div class="p-media swatch-clay"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M15 70 A35 35 0 0 1 85 70" fill="none" stroke="currentColor" stroke-width="1"/></svg></div><p class="p-name">셋업 블레이저</p><p class="p-price">₩268,000</p></div>
+      <div class="p-card"><div class="p-media swatch-stone"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="50" r="4" fill="currentColor"/><circle cx="50" cy="50" r="4" fill="currentColor"/><circle cx="65" cy="50" r="4" fill="currentColor"/></svg></div><p class="p-name">플리스 집업</p><p class="p-price">₩118,000</p></div>
+      <div class="p-card"><div class="p-media swatch-sage"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="30" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1"/></svg></div><p class="p-name">무스탕 재킷</p><p class="p-price">₩512,000</p></div>
+      <div class="p-card"><div class="p-media swatch-ink"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><line x1="20" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="1"/><line x1="50" y1="20" x2="50" y2="80" stroke="currentColor" stroke-width="1"/></svg></div><p class="p-name">레인 코트</p><p class="p-price">₩198,000</p></div>
+      <div class="p-card"><div class="p-media swatch-oat"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,20 80,50 50,80 20,50" fill="none" stroke="currentColor" stroke-width="1"/></svg></div><p class="p-name">니트 가디건</p><p class="p-price">₩132,000</p></div>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="screen" id="detail">
+    <div class="detail-layout">
+      <div>
+        <div class="detail-media-main swatch-sage" id="detail-hero">
+          <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,15 85,85 15,85" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        </div>
+        <div class="thumbrow">
+          <div class="thumb swatch-sage active" data-swatch="swatch-sage"></div>
+          <div class="thumb swatch-ink" data-swatch="swatch-ink"></div>
+          <div class="thumb swatch-oat" data-swatch="swatch-oat"></div>
+          <div class="thumb swatch-stone" data-swatch="swatch-stone"></div>
+        </div>
+      </div>
+      <div class="detail-info">
+        <p class="kicker">아우터 · 울 80% 캐시미어 20%</p>
+        <h1>롱 울 코트</h1>
+        <p class="price-lg">₩428,000</p>
+        <p class="desc">무게감 있는 울 혼방 원단으로 완성한 오버사이즈 롱 코트. 안감 없이도 형태를 유지하는 본딩 공정을 적용해 사계절 걸치기 좋습니다.</p>
+
+        <div class="option-group">
+          <div class="option-label"><span>컬러</span><span class="sel">세이지</span></div>
+          <div class="swatch-row">
+            <button class="cdot active" style="background:#B7C0A6" aria-label="세이지"></button>
+            <button class="cdot" style="background:#1B1D18" aria-label="잉크 블랙"></button>
+            <button class="cdot" style="background:#CFCABB" aria-label="스톤"></button>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <div class="option-label"><span>사이즈</span><span class="sel">사이즈 가이드 →</span></div>
+          <div class="size-row">
+            <button class="size-pill">S</button>
+            <button class="size-pill active">M</button>
+            <button class="size-pill">L</button>
+            <button class="size-pill" disabled>XL</button>
+          </div>
+        </div>
+
+        <div class="qty-row">
+          <div class="stepper">
+            <button aria-label="수량 감소">–</button>
+            <span>1</span>
+            <button aria-label="수량 증가">+</button>
+          </div>
+          <button class="btn-primary" style="flex:1">장바구니 담기</button>
+        </div>
+
+        <div class="accordion">
+          <details open>
+            <summary>소재 및 케어</summary>
+            <p>울 80%, 캐시미어 20%. 드라이클리닝 전용. 직사광선을 피해 보관하세요.</p>
+          </details>
+          <details>
+            <summary>배송 및 교환</summary>
+            <p>결제 후 1~3일 이내 출고되며, 국내 전 지역 무료 배송입니다. 수령일로부터 14일 이내 교환 및 반품이 가능합니다.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART -->
+  <section class="screen" id="cart">
+    <h1>장바구니</h1>
+    <div class="cart-layout">
+      <div class="cart-items">
+        <div class="cart-item">
+          <div class="ci-media swatch-sage"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" style="width:44%"><polygon points="50,15 85,85 15,85" fill="none" stroke="currentColor" stroke-width="1"/></svg></div>
+          <div>
+            <p class="ci-name">롱 울 코트</p>
+            <p class="ci-meta">세이지 · M · 1개</p>
+            <button class="ci-remove">삭제</button>
+          </div>
+          <p class="ci-price">₩428,000</p>
+        </div>
+        <div class="cart-item">
+          <div class="ci-media swatch-oat"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" style="width:44%"><path d="M20 30 L80 70 M80 30 L20 70" stroke="currentColor" stroke-width="1"/></svg></div>
+          <div>
+            <p class="ci-name">코튼 셔츠</p>
+            <p class="ci-meta">오트밀 · L · 2개</p>
+            <button class="ci-remove">삭제</button>
+          </div>
+          <p class="ci-price">₩196,000</p>
+        </div>
+      </div>
+
+      <div class="card cart-summary">
+        <div class="sum-row"><span>상품 합계</span><span>₩624,000</span></div>
+        <div class="sum-row"><span>배송비</span><span>무료</span></div>
+        <div class="promo">
+          <input type="text" placeholder="할인 코드" />
+          <button>적용</button>
+        </div>
+        <div class="sum-row total"><span>총 결제금액</span><span>₩624,000</span></div>
+        <button class="btn-primary">결제하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="screen" id="checkout">
+    <h1 style="font-size:32px; padding:56px 0 8px;">결제하기</h1>
+    <p class="kicker" style="margin-bottom:0;">장바구니 2건 · ₩624,000</p>
+    <div class="checkout-layout">
+      <div>
+        <div class="checkout-section">
+          <h3>배송지</h3>
+          <div class="form-grid" style="padding-bottom:0;">
+            <div><label>받는 사람</label><input type="text" placeholder="홍길동" /></div>
+            <div><label>연락처</label><input type="text" placeholder="010-0000-0000" /></div>
+            <div class="span-2"><label>주소</label><input type="text" placeholder="도로명 주소를 입력하세요" /></div>
+            <div class="span-2"><label>배송 메모</label><input type="text" placeholder="부재 시 문 앞에 놓아주세요" /></div>
+          </div>
+        </div>
+        <div class="checkout-section">
+          <h3>결제 수단</h3>
+          <div class="radio-card active"><span class="radio-dot"></span>신용·체크카드</div>
+          <div class="radio-card"><span class="radio-dot"></span>무통장 입금</div>
+          <div class="radio-card"><span class="radio-dot"></span>카카오페이</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cart-item" style="grid-template-columns:56px 1fr auto; padding:0 0 16px; border-bottom:1px solid var(--stone); margin-bottom:16px;">
+          <div class="ci-media" style="width:56px;"><div class="p-media swatch-sage" style="margin:0;"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,15 85,85 15,85" fill="none" stroke="currentColor" stroke-width="1"/></svg></div></div>
+          <div><p class="ci-name" style="font-size:13px;">롱 울 코트 · M</p></div>
+          <p class="ci-price">₩428,000</p>
+        </div>
+        <div class="order-line"><span>상품 합계</span><span>₩624,000</span></div>
+        <div class="order-line"><span>배송비</span><span>무료</span></div>
+        <div class="sum-row total"><span>총 결제금액</span><span>₩624,000</span></div>
+        <button class="btn-primary" style="width:100%; margin-top:16px;">₩624,000 결제하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section class="screen" id="login">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <span class="wordmark">MOSS</span>
+        <p class="auth-lede">다시 만나 반갑습니다.</p>
+        <form onsubmit="return false;">
+          <div class="field-group">
+            <label for="login-email">이메일</label>
+            <input id="login-email" type="email" placeholder="name@example.com" autocomplete="email" />
+          </div>
+          <div class="field-group">
+            <label for="login-pw">비밀번호</label>
+            <input id="login-pw" type="password" placeholder="8자 이상 입력하세요" autocomplete="current-password" />
+          </div>
+          <div class="field-row-between">
+            <label class="check-row"><input type="checkbox" id="login-remember" style="margin:0;" /> 로그인 유지</label>
+            <a class="link-quiet" href="#">비밀번호를 잊으셨나요?</a>
+          </div>
+          <button type="submit" class="btn-primary">로그인</button>
+        </form>
+        <div class="auth-divider">또는</div>
+        <p class="auth-foot">아직 회원이 아니신가요? <a class="link-quiet" href="#">회원가입</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOUT -->
+  <section class="screen" id="logout">
+    <div class="modal-scrim">
+      <div class="modal-card">
+        <h2>로그아웃 하시겠어요?</h2>
+        <p>다음에 다시 로그인하면 장바구니에 담긴 상품이 그대로 남아있어요.</p>
+        <div class="modal-actions">
+          <button class="btn-ghost">취소</button>
+          <button class="btn-primary">로그아웃</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN PRODUCT LIST -->
+  <section class="screen" id="admin-list">
+    <div class="admin-head">
+      <div>
+        <span class="role-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/></svg> ROLE_ADMIN 전용</span>
+        <h1 style="font-size:28px;">상품 관리</h1>
+      </div>
+      <button class="btn-primary">+ 새 상품 등록</button>
+    </div>
+    <table class="admin-table">
+      <thead>
+        <tr><th>상품</th><th>카테고리</th><th>가격</th><th>재고</th><th style="text-align:right;">관리</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="admin-name-cell"><div class="admin-thumb"><div class="p-media swatch-sage" style="margin:0; aspect-ratio:1;"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" style="width:50%"><polygon points="50,15 85,85 15,85" fill="none" stroke="currentColor" stroke-width="1"/></svg></div></div>롱 울 코트</div></td>
+          <td>아우터</td><td class="p-price">₩428,000</td>
+          <td><span class="stock-chip">S·M·L 재고있음</span></td>
+          <td><div class="row-actions"><button>수정</button><button class="danger-text">삭제</button></div></td>
+        </tr>
+        <tr>
+          <td><div class="admin-name-cell"><div class="admin-thumb"><div class="p-media swatch-oat" style="margin:0; aspect-ratio:1;"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" style="width:50%"><path d="M20 30 L80 70 M80 30 L20 70" stroke="currentColor" stroke-width="1"/></svg></div></div>코튼 셔츠</div></td>
+          <td>상의</td><td class="p-price">₩98,000</td>
+          <td><span class="stock-chip">전 사이즈 재고있음</span></td>
+          <td><div class="row-actions"><button>수정</button><button class="danger-text">삭제</button></div></td>
+        </tr>
+        <tr>
+          <td><div class="admin-name-cell"><div class="admin-thumb"><div class="p-media swatch-clay" style="margin:0; aspect-ratio:1;"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" style="width:50%"><path d="M15 70 A35 35 0 0 1 85 70" fill="none" stroke="currentColor" stroke-width="1"/></svg></div></div>와이드 팬츠</div></td>
+          <td>하의</td><td class="p-price">₩142,000</td>
+          <td><span class="stock-chip low">L 품절</span></td>
+          <td><div class="row-actions"><button>수정</button><button class="danger-text">삭제</button></div></td>
+        </tr>
+        <tr>
+          <td><div class="admin-name-cell"><div class="admin-thumb"><div class="p-media swatch-stone" style="margin:0; aspect-ratio:1;"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" style="width:50%"><circle cx="35" cy="50" r="4" fill="currentColor"/><circle cx="50" cy="50" r="4" fill="currentColor"/><circle cx="65" cy="50" r="4" fill="currentColor"/></svg></div></div>캔버스 토트백</div></td>
+          <td>오브제</td><td class="p-price">₩76,000</td>
+          <td><span class="stock-chip">재고있음</span></td>
+          <td><div class="row-actions"><button>수정</button><button class="danger-text">삭제</button></div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="modal-scrim" style="margin-top:40px;">
+      <div class="modal-card">
+        <h2>와이드 팬츠를 삭제하시겠어요?</h2>
+        <p>삭제하면 목록과 상세 페이지에서 즉시 사라지며 되돌릴 수 없습니다.</p>
+        <div class="modal-actions">
+          <button class="btn-ghost">취소</button>
+          <button class="btn-primary">삭제</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN PRODUCT NEW -->
+  <section class="screen" id="admin-new">
+    <div class="admin-head">
+      <div>
+        <span class="role-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/></svg> ROLE_ADMIN 전용</span>
+        <h1 style="font-size:28px;">새 상품 등록</h1>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div><label>상품명</label><input type="text" placeholder="예: 롱 울 코트" /></div>
+      <div><label>카테고리</label><input type="text" placeholder="예: 아우터" /></div>
+      <div><label>가격</label><input type="text" placeholder="예: 428000" /></div>
+      <div><label>소재</label><input type="text" placeholder="예: 울 80% 캐시미어 20%" /></div>
+      <div class="span-2"><label>상품 설명</label><textarea placeholder="상품 상세 설명을 입력하세요"></textarea></div>
+      <div class="span-2"><label>소재 및 케어 안내</label><textarea placeholder="드라이클리닝 전용. 직사광선을 피해 보관하세요."></textarea></div>
+      <div class="span-2">
+        <label>컬러</label>
+        <div class="chip-input-row">
+          <span class="pill active">세이지 ×</span><span class="pill active">잉크 블랙 ×</span><span class="pill">+ 컬러 추가</span>
+        </div>
+      </div>
+      <div class="span-2">
+        <label>사이즈 / 재고</label>
+        <div class="chip-input-row">
+          <span class="pill active">S</span><span class="pill active">M</span><span class="pill active">L</span><span class="pill">XL (품절)</span>
+        </div>
+      </div>
+      <div class="span-2"><label>이미지 URL</label><input type="text" placeholder="https://..." /></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary">상품 등록</button>
+      <button class="btn-ghost">취소</button>
+    </div>
+  </section>
+
+  <!-- ADMIN PRODUCT EDIT -->
+  <section class="screen" id="admin-edit">
+    <div class="admin-head">
+      <div>
+        <span class="role-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/></svg> ROLE_ADMIN 전용</span>
+        <h1 style="font-size:28px;">상품 수정 — 롱 울 코트</h1>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div><label>상품명</label><input type="text" value="롱 울 코트" /></div>
+      <div><label>카테고리</label><input type="text" value="아우터" /></div>
+      <div><label>가격</label><input type="text" value="428000" /></div>
+      <div><label>소재</label><input type="text" value="울 80% 캐시미어 20%" /></div>
+      <div class="span-2"><label>상품 설명</label><textarea>무게감 있는 울 혼방 원단으로 완성한 오버사이즈 롱 코트. 안감 없이도 형태를 유지하는 본딩 공정을 적용해 사계절 걸치기 좋습니다.</textarea></div>
+      <div class="span-2"><label>소재 및 케어 안내</label><textarea>울 80%, 캐시미어 20%. 드라이클리닝 전용. 직사광선을 피해 보관하세요.</textarea></div>
+      <div class="span-2">
+        <label>컬러</label>
+        <div class="chip-input-row">
+          <span class="pill active">세이지 ×</span><span class="pill active">잉크 블랙 ×</span><span class="pill active">스톤 ×</span><span class="pill">+ 컬러 추가</span>
+        </div>
+      </div>
+      <div class="span-2">
+        <label>사이즈 / 재고</label>
+        <div class="chip-input-row">
+          <span class="pill active">S</span><span class="pill active">M</span><span class="pill active">L</span><span class="pill">XL (품절)</span>
+        </div>
+      </div>
+      <div class="span-2"><label>이미지 URL</label><input type="text" value="https://picsum.photos/id/1005/800/1000" /></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary">변경사항 저장</button>
+      <button class="btn-ghost">취소</button>
+    </div>
+  </section>
+
+  <!-- ACCESS DENIED -->
+  <section class="screen" id="denied">
+    <div class="denied-wrap">
+      <div class="denied-mark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg>
+      </div>
+      <h1>접근 권한이 없습니다</h1>
+      <p>이 페이지는 관리자(ROLE_ADMIN) 계정만 이용할 수 있어요.</p>
+      <a href="#" class="btn-primary" style="display:inline-block;">홈으로 돌아가기</a>
+    </div>
+  </section>
+
+  <!-- LAYOUT -->
+  <section class="screen" id="layout">
+    <div class="guide-block" style="padding-top:56px;">
+      <h2>페이지 컨테이너</h2>
+      <div class="layout-frame">
+        <p class="layout-frame-label">Max-width 1160px · 좌우 여백 40px(모바일 20px)</p>
+        <div style="background:var(--moss-bg); border-radius:var(--radius); padding:18px; text-align:center; font-family:var(--font-mono); font-size:12px; color:var(--ink-soft);">
+          sitenav / main content
+        </div>
+      </div>
+    </div>
+    <div class="guide-block">
+      <h2>상품 그리드 — 데스크톱 4열</h2>
+      <div class="grid-demo">
+        <div class="grid-demo-cell">1</div>
+        <div class="grid-demo-cell">2</div>
+        <div class="grid-demo-cell">3</div>
+        <div class="grid-demo-cell">4</div>
+      </div>
+      <p class="layout-frame-label" style="margin-top:14px;">column gap 22px · row gap 28px</p>
+    </div>
+    <div class="guide-block">
+      <h2>상품 그리드 — 모바일 2열 (~760px 이하)</h2>
+      <div class="grid-demo mobile">
+        <div class="grid-demo-cell">1</div>
+        <div class="grid-demo-cell">2</div>
+      </div>
+    </div>
+    <div class="guide-block" style="border-bottom:none;">
+      <h2>여백 스케일 (spacing scale)</h2>
+      <div class="spacing-demo">
+        <div><div class="spacing-bar" style="height:8px;"></div><p class="spacing-demo-label">8</p></div>
+        <div><div class="spacing-bar" style="height:12px;"></div><p class="spacing-demo-label">12</p></div>
+        <div><div class="spacing-bar" style="height:16px;"></div><p class="spacing-demo-label">16</p></div>
+        <div><div class="spacing-bar" style="height:22px;"></div><p class="spacing-demo-label">22</p></div>
+        <div><div class="spacing-bar" style="height:28px;"></div><p class="spacing-demo-label">28</p></div>
+        <div><div class="spacing-bar" style="height:40px;"></div><p class="spacing-demo-label">40</p></div>
+        <div><div class="spacing-bar" style="height:56px;"></div><p class="spacing-demo-label">56</p></div>
+        <div><div class="spacing-bar" style="height:72px;"></div><p class="spacing-demo-label">72</p></div>
+        <div><div class="spacing-bar" style="height:88px;"></div><p class="spacing-demo-label">88</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLE GUIDE -->
+  <section class="screen" id="styleguide">
+    <div class="guide-block" style="padding-top:56px;">
+      <h2>기본 색상</h2>
+      <div class="swatch-grid">
+        <div><div class="swatch-chip" style="background:#FFFFFF"></div><p class="swatch-name">paper</p><p class="swatch-hex">#FFFFFF</p></div>
+        <div><div class="swatch-chip" style="background:#F6F6F2"></div><p class="swatch-name">paper-raised</p><p class="swatch-hex">#F6F6F2</p></div>
+        <div><div class="swatch-chip" style="background:#1B1D18"></div><p class="swatch-name">ink</p><p class="swatch-hex">#1B1D18</p></div>
+        <div><div class="swatch-chip" style="background:#63665A"></div><p class="swatch-name">ink-soft</p><p class="swatch-hex">#63665A</p></div>
+        <div><div class="swatch-chip" style="background:#47563E"></div><p class="swatch-name">moss (accent)</p><p class="swatch-hex">#47563E</p></div>
+        <div><div class="swatch-chip" style="background:#A9B49B"></div><p class="swatch-name">moss-soft</p><p class="swatch-hex">#A9B49B</p></div>
+        <div><div class="swatch-chip" style="background:#E9ECE3"></div><p class="swatch-name">moss-bg</p><p class="swatch-hex">#E9ECE3</p></div>
+        <div><div class="swatch-chip" style="background:#E3E0D3"></div><p class="swatch-name">stone</p><p class="swatch-hex">#E3E0D3</p></div>
+        <div><div class="swatch-chip" style="background:#8C8674"></div><p class="swatch-name">stone-deep</p><p class="swatch-hex">#8C8674</p></div>
+        <div><div class="swatch-chip" style="background:#8C4A3A"></div><p class="swatch-name">danger</p><p class="swatch-hex">#8C4A3A</p></div>
+      </div>
+      <p class="layout-frame-label" style="margin-top:18px;">다크 모드에서는 명도가 반전된 값으로 자동 전환됩니다 (예: moss → #96A985)</p>
+    </div>
+
+    <div class="guide-block">
+      <h2>타이포그래피</h2>
+      <div class="type-row">
+        <div class="type-meta">Display / Hero<br>32–44px · 500</div>
+        <div class="type-sample-display">일상에 필요한 만큼만</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">Display / Section<br>22px · 500</div>
+        <div class="type-sample-h2">이번 주 신상</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">Body<br>16px · 400 · line-height 1.6</div>
+        <div class="type-sample-body">무게감 있는 울 혼방 원단으로 완성한 오버사이즈 롱 코트입니다.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">Kicker / Caption<br>12px · mono · uppercase</div>
+        <div class="type-sample-kicker">2026 S/S Collection</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">Price / Mono<br>14–18px · mono</div>
+        <div class="type-sample-mono">₩428,000</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  var tabs = document.querySelectorAll('.proto-tab');
+  var screens = document.querySelectorAll('.screen');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      screens.forEach(function(s){ s.classList.remove('active'); });
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.size-pill:not([disabled])').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.closest('.size-row').querySelectorAll('.size-pill').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.cdot').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.closest('.swatch-row').querySelectorAll('.cdot').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.thumb').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.thumb').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var hero = document.getElementById('detail-hero');
+      hero.className = 'detail-media-main ' + btn.dataset.swatch;
+    });
+  });
+
+  document.querySelectorAll('.stepper').forEach(function(stepper){
+    var out = stepper.querySelector('span');
+    var count = 1;
+    stepper.children[0].addEventListener('click', function(){ count = Math.max(1, count-1); out.textContent = count; });
+    stepper.children[2].addEventListener('click', function(){ count = count+1; out.textContent = count; });
+  });
+
+  document.querySelectorAll('.filter-row .pill').forEach(function(p){
+    p.addEventListener('click', function(){ p.classList.toggle('active'); });
+  });
+</script>
+</body>
+</html>

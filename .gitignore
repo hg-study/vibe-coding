@@ -1,0 +1,11 @@
+01/FN/node_modules
+02/FN/node_modules
+03/FN/node_modules
+**/.env
+**/.env.local
+!**/.env.example
+03/FN/.env
+03/FN/.env.development
+03/FN/.env.production
+03/.env
+03/.env.production
