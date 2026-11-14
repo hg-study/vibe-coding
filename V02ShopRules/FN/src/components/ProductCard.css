@@ -1,0 +1,4 @@
+/* ProductCard — ProductTile 위임. 레거시 CSS 비활성 */
+.product-card-legacy {
+  display: contents;
+}

@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor 룰셋 실습 가이드 (학생용)</title>
+<style>
+:root{
+  --ink:#1a1c1f; --soft:#54595f; --faint:#8a9099;
+  --line:#dfe2e6; --line-soft:#eceef0;
+  --paper:#ffffff; --tint:#f5f7f8;
+  --accent:#0b5f66; --accent-tint:#e8f2f3;
+  --mark:#b45309; --mark-tint:#fdf6ec;
+  --nav-w:248px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#e6e8ea; --soft:#a8aeb5; --faint:#7d848c;
+    --line:#343a41; --line-soft:#262b31;
+    --paper:#15181b; --tint:#1b1f23;
+    --accent:#4fb3bd; --accent-tint:#12292c;
+    --mark:#e0a44a; --mark-tint:#2a2118;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Pretendard','Malgun Gothic',-apple-system,'Segoe UI',sans-serif;
+  font-size:17px; line-height:1.78; color:var(--ink); background:var(--paper);
+  word-break:keep-all; letter-spacing:-0.003em; -webkit-font-smoothing:antialiased;
+  display:flex; align-items:flex-start;
+}
+
+.nav{
+  position:sticky; top:0; flex-shrink:0;
+  width:var(--nav-w); height:100vh; overflow-y:auto;
+  border-right:1px solid var(--line); background:var(--tint);
+  padding:26px 0 40px;
+}
+.nav__brand{padding:0 20px 16px;margin-bottom:8px;border-bottom:1px solid var(--line-soft)}
+.nav__brand b{display:block;font-size:.94rem;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.nav__brand span{display:block;font-size:.74rem;color:var(--faint);margin-top:3px}
+.nav ul{list-style:none;margin:0;padding:0}
+.nav a{
+  display:flex;gap:9px;align-items:baseline;padding:6px 20px;
+  font-size:.855rem;line-height:1.45;color:var(--soft);text-decoration:none;
+  border-left:2px solid transparent;
+}
+.nav a:hover{color:var(--accent);background:var(--paper)}
+.nav a.on{color:var(--accent);border-left-color:var(--accent);background:var(--paper);font-weight:700}
+.nav a .n{flex-shrink:0;min-width:17px;font-size:.72rem;font-weight:700;
+  color:var(--faint);font-variant-numeric:tabular-nums}
+.nav a.on .n{color:var(--accent)}
+.nav .grp{padding:16px 20px 5px;font-size:.68rem;font-weight:800;
+  color:var(--faint);letter-spacing:.09em;text-transform:uppercase}
+
+.page{flex:1;min-width:0;max-width:900px;padding:48px 40px 100px}
+
+.title{border-bottom:3px solid var(--ink);padding-bottom:20px;margin-bottom:32px}
+h1{font-size:1.85rem;font-weight:800;line-height:1.25;letter-spacing:-0.02em}
+.title .sub{color:var(--soft);margin-top:8px;font-size:1rem}
+.title .meta{color:var(--faint);font-size:.86rem;margin-top:14px;display:flex;gap:18px;flex-wrap:wrap}
+.title .meta b{color:var(--soft);font-weight:600}
+
+h2{
+  font-size:1.32rem;font-weight:800;letter-spacing:-0.02em;
+  margin:56px 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;scroll-margin-top:16px;
+}
+h2 .when{font-weight:500;font-size:.8rem;color:var(--soft);
+  background:var(--tint);padding:3px 10px;border-radius:2px;white-space:nowrap}
+h3{
+  font-size:1.12rem;font-weight:700;letter-spacing:-0.015em;
+  margin:38px 0 4px;padding:14px 0 0;border-top:1px solid var(--line);scroll-margin-top:16px;
+}
+h3 + p.lead{color:var(--soft);font-size:.94rem;margin:6px 0 4px}
+h4{font-size:1rem;font-weight:700;margin:22px 0 8px;letter-spacing:-0.01em}
+
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+
+.steps{list-style:none;margin:16px 0;padding:0}
+.steps > li{position:relative;margin:0;padding:14px 0 14px 62px;border-bottom:1px solid var(--line-soft)}
+.steps > li:last-child{border-bottom:none}
+.steps > li > .no{
+  position:absolute;left:0;top:13px;display:inline-block;min-width:46px;text-align:center;
+  font-size:.76rem;font-weight:700;color:var(--accent);background:var(--accent-tint);
+  padding:3px 7px;border-radius:2px;font-variant-numeric:tabular-nums;
+}
+.steps > li > *:first-of-type{margin-top:0}
+
+.code{position:relative;margin:14px 0}
+.code .cap{font-size:.78rem;color:var(--faint);font-weight:600;margin-bottom:5px}
+.code pre{
+  background:var(--tint);border:1px solid var(--line-soft);border-left:3px solid var(--line);
+  padding:14px 74px 14px 16px;overflow-x:auto;border-radius:2px;
+  font-family:'D2Coding',Consolas,'Courier New',monospace;
+  font-size:.855rem;line-height:1.62;white-space:pre;color:var(--ink);
+}
+.copy{
+  position:absolute;right:8px;bottom:8px;border:1px solid var(--line);
+  background:var(--paper);color:var(--soft);font-family:inherit;
+  font-size:.72rem;font-weight:600;padding:4px 9px;border-radius:2px;cursor:pointer;
+}
+.copy:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+code{font-family:'D2Coding',Consolas,'Courier New',monospace;font-size:.87em;
+  background:var(--tint);padding:1.5px 5px;border-radius:2px;border:1px solid var(--line-soft)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93rem;line-height:1.6}
+th,td{border:1px solid var(--line-soft);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--tint);font-weight:700;font-size:.86rem;color:var(--soft)}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--tint) 45%,transparent)}
+
+.tip{background:var(--accent-tint);border-left:3px solid var(--accent);
+  padding:13px 18px;margin:16px 0;border-radius:0 2px 2px 0;font-size:.95rem}
+.tip .lb{display:block;font-size:.73rem;font-weight:800;color:var(--accent);
+  letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.tip.warn{background:var(--mark-tint);border-left-color:var(--mark)}
+.tip.warn .lb{color:var(--mark)}
+
+/* 직접 적어보는 칸 */
+.write{border:1px dashed var(--line);padding:14px 18px;margin:16px 0;border-radius:2px}
+.write .lb{font-size:.73rem;font-weight:800;color:var(--faint);
+  letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.write ul{margin:0 0 0 20px;font-size:.94rem}
+.write li{margin:7px 0}
+.write .blank{
+  display:inline-block;min-width:120px;border-bottom:1px solid var(--line);
+  margin-left:6px;height:1.2em;vertical-align:bottom;
+}
+
+.check{list-style:none;margin:16px 0;padding:0}
+.check li{padding:11px 0;border-bottom:1px solid var(--line-soft);
+  display:flex;gap:11px;align-items:flex-start;font-size:.95rem}
+.check li:last-child{border-bottom:none}
+.check input{flex-shrink:0;width:17px;height:17px;margin-top:4px;accent-color:var(--accent);cursor:pointer}
+.check label{cursor:pointer}
+.check input:checked + label{color:var(--faint);text-decoration:line-through}
+
+.recap{border:2px solid var(--ink);padding:24px 28px;margin:20px 0;border-radius:3px}
+.recap ol{list-style:none;counter-reset:r;margin:0;padding:0}
+.recap li{counter-increment:r;position:relative;padding:9px 0 9px 38px;
+  border-bottom:1px solid var(--line-soft);font-size:.98rem}
+.recap li:last-child{border-bottom:none}
+.recap li::before{content:counter(r);position:absolute;left:0;top:11px;
+  width:23px;height:23px;border-radius:50%;background:var(--ink);color:var(--paper);
+  font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+details{border:1px solid var(--line);border-radius:3px;margin:18px 0;overflow:hidden}
+details summary{
+  padding:13px 18px;background:var(--tint);cursor:pointer;
+  font-weight:700;font-size:.95rem;list-style:none;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:'▸ ';color:var(--accent)}
+details[open] summary::before{content:'▾ '}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .inner{padding:16px 18px}
+details .inner > *:first-child{margin-top:0}
+
+.muted{color:var(--soft);font-size:.91rem}
+.divider{border:none;border-top:1px solid var(--line);margin:44px 0}
+.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--faint);font-size:.86rem;text-align:center;line-height:1.9}
+
+.top{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);color:var(--soft);
+  font-size:1rem;cursor:pointer;display:none;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:20}
+.top.show{display:flex}
+.top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.navtoggle{display:none}
+
+@media print{
+  body{display:block;font-size:10.5pt;color:#000;background:#fff;line-height:1.55}
+  .nav,.copy,.top,.navtoggle{display:none}
+  .page{max-width:100%;padding:0}
+  h2,h3{break-after:avoid}
+  .code,table,.tip,.steps > li,.write{break-inside:avoid}
+  .tip{background:#fff;border:1px solid #999;border-left:3px solid #000}
+  .code pre{background:#f7f7f7;border:1px solid #ccc}
+  th{background:#eee}
+  details{border:1px solid #999} details summary{background:#eee}
+  .recap li::before{background:#000}
+}
+@media (max-width:900px){
+  body{display:block}
+  .nav{position:fixed;left:0;top:0;z-index:30;transform:translateX(-100%);
+    transition:transform .2s;box-shadow:2px 0 12px rgba(0,0,0,.12)}
+  .nav.open{transform:translateX(0)}
+  .page{max-width:100%;padding:70px 20px 80px}
+  .navtoggle{display:flex;align-items:center;justify-content:center;
+    position:fixed;left:16px;top:16px;z-index:40;width:42px;height:42px;border-radius:3px;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    font-size:1.1rem;cursor:pointer}
+  h2{flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav__brand">
+    <b>Cursor 룰셋 실습</b>
+    <span>학생용 · 따라하기</span>
+  </div>
+  <ul>
+    <li class="grp">시작</li>
+    <li><a href="#intro"><span class="n">·</span>무엇을 배우나</a></li>
+    <li><a href="#s0"><span class="n">0</span>준비 — 브랜치 만들기</a></li>
+
+    <li class="grp">1부 · 컨텍스트</li>
+    <li><a href="#s1"><span class="n">1</span>그냥 시켜보기</a></li>
+    <li><a href="#s2"><span class="n">2</span>@로 문서 붙이기</a></li>
+
+    <li class="grp">2부 · 규칙 만들기</li>
+    <li><a href="#s3"><span class="n">3</span>전역 규칙 (Always)</a></li>
+    <li><a href="#s4"><span class="n">4</span>폴더 규칙 (globs)</a></li>
+    <li><a href="#s5"><span class="n">5</span>FN 규칙</a></li>
+    <li><a href="#s6"><span class="n">6</span>규칙 확인하기</a></li>
+
+    <li class="grp">3부 · 범위와 안전</li>
+    <li><a href="#s7"><span class="n">7</span>Always 실험</a></li>
+    <li><a href="#s8"><span class="n">8</span>BN 규칙</a></li>
+    <li><a href="#s9"><span class="n">9</span>못 보게 막기</a></li>
+    <li><a href="#s10"><span class="n">10</span>커밋해서 공유</a></li>
+
+    <li class="grp">참고</li>
+    <li><a href="#ref"><span class="n">·</span>규칙 4가지 타입</a></li>
+    <li><a href="#mistake"><span class="n">·</span>자주 하는 실수</a></li>
+    <li><a href="#submit"><span class="n">·</span>제출물</a></li>
+    <li><a href="#answer"><span class="n">·</span>완성 예시</a></li>
+  </ul>
+</nav>
+
+<button class="navtoggle" id="navToggle" title="메뉴">☰</button>
+
+<main class="page">
+
+<div class="title">
+  <h1>Cursor 룰셋 실습 가이드</h1>
+  <p class="sub">AI에게 우리 팀 규칙을 지키게 만들기</p>
+  <div class="meta">
+    <span>이름 <b>________</b></span>
+    <span>분량 <b>10단계</b></span>
+    <span>실습 폴더 <b>02/</b></span>
+  </div>
+</div>
+
+<h2 id="intro">무엇을 배우나</h2>
+
+<p>Cursor로 코드를 만들면 <b>매번 결과가 다릅니다.</b>
+색도 다르고, 파일 위치도 다르고, 코드 스타일도 제각각입니다.</p>
+
+<p>우리 팀에는 이미 디자인 가이드와 Git 규칙이 있는데도 AI는 그걸 안 지킵니다.
+<b>왜 그럴까요?</b> 그리고 <b>어떻게 지키게 만들까요?</b> 이걸 배웁니다.</p>
+
+<table>
+  <tr><th>용어</th><th>뜻</th></tr>
+  <tr><td><b>컨텍스트 엔지니어링</b></td><td>AI가 <b>무엇을 보게</b> 할지 정하는 일</td></tr>
+  <tr><td><b>하네스 엔지니어링</b></td><td>AI가 <b>무엇을 하고, 무엇을 못 하게</b> 할지 정하는 일</td></tr>
+</table>
+
+<p class="muted">하네스(harness)는 원래 말에게 채우는 마구입니다.
+힘은 그대로 쓰되 방향을 잡아주는 장치라는 뜻입니다.</p>
+
+<div class="tip">
+  <span class="lb">실습 방식</span>
+  1단계에서 <b>먼저 그냥 시켜봅니다.</b> 결과를 잘 봐두세요.
+  10단계까지 가면 같은 요청이 어떻게 달라지는지 비교하게 됩니다.
+</div>
+
+
+<h2 id="s0">0. 준비 — 내 브랜치 만들기</h2>
+
+<ol class="steps">
+  <li><span class="no">0-1</span>
+    터미널을 열고 <code>dev</code> 브랜치를 최신으로 받습니다.
+    <div class="code"><button class="copy">복사</button><pre>git checkout dev
+git pull origin dev</pre></div>
+  </li>
+  <li><span class="no">0-2</span>
+    <b><code>dev</code>에서</b> 내 브랜치를 만듭니다. <code>main</code>에서 만들면 안 됩니다.
+    <div class="code"><button class="copy">복사</button><pre>git checkout -b feature/lab-내이름</pre></div>
+  </li>
+  <li><span class="no">0-3</span>
+    내 브랜치에 잘 왔는지 확인합니다. <code>*</code> 표시가 내 브랜치에 있어야 합니다.
+    <div class="code"><button class="copy">복사</button><pre>git branch</pre></div>
+  </li>
+  <li><span class="no">0-4</span>
+    Cursor 오른쪽의 <b>채팅창(Agent 모드)</b>을 열어둡니다.
+  </li>
+</ol>
+
+
+<h2 id="s1">1부 — 컨텍스트 <span class="when">AI가 보는 것</span></h2>
+
+<h3>1. 그냥 시켜보기</h3>
+<p class="lead">아무 준비 없이 요청해 봅니다. 결과를 <b>고치지 말고</b> 그대로 두세요.</p>
+
+<ol class="steps">
+  <li><span class="no">1-1</span>
+    채팅창에 그대로 입력합니다.
+    <div class="code"><button class="copy">복사</button><pre>02/FN에 상품 카드 컴포넌트 하나 만들어줘</pre></div>
+  </li>
+  <li><span class="no">1-2</span>
+    결과를 보고 옆 사람 화면과 비교합니다.
+    <div class="write">
+      <div class="lb">적어보기</div>
+      <ul>
+        <li>내가 받은 코드의 주요 색은?<span class="blank"></span></li>
+        <li>옆 사람은?<span class="blank"></span></li>
+        <li>파일이 만들어진 위치는?<span class="blank"></span></li>
+        <li>확장자는 <code>.jsx</code>? <code>.js</code>?<span class="blank"></span></li>
+        <li>금액에 콤마(<code>1,000</code>)가 있나?<span class="blank"></span></li>
+      </ul>
+    </div>
+  </li>
+  <li><span class="no">1-3</span>
+    우리 팀 디자인 가이드를 직접 열어 봅니다.
+    <div class="code"><button class="copy">복사</button><pre>02/DOCS/DESIGN/Uiux2026DesignGuide.md</pre></div>
+    <div class="write">
+      <div class="lb">생각해보기</div>
+      <ul>
+        <li>가이드에 적힌 브랜드 색은?<span class="blank"></span></li>
+        <li>내가 받은 코드에 그 색이 있었나?<span class="blank"></span></li>
+        <li><b>왜 없었을까?</b><span class="blank"></span></li>
+      </ul>
+    </div>
+  </li>
+</ol>
+
+<div class="tip warn">
+  <span class="lb">답</span>
+  <b>AI는 그 문서를 읽지 않았습니다.</b><br>
+  문서는 폴더에 그냥 있을 뿐입니다. 내가 보여주지 않으면 AI는 모릅니다.
+</div>
+
+
+<h3 id="s2">2. <code>@</code>로 문서 붙이기</h3>
+<p class="lead">이번엔 근거가 될 문서를 직접 붙여서 요청합니다.</p>
+
+<ol class="steps">
+  <li><span class="no">2-1</span>
+    채팅창에 <code>@</code>를 칩니다. 파일 목록이 뜹니다.
+  </li>
+  <li><span class="no">2-2</span>
+    목록에서 <code>Uiux2026DesignGuide.md</code>를 고릅니다. 경로가 자동으로 들어갑니다.
+  </li>
+  <li><span class="no">2-3</span>
+    뒤에 요청을 이어서 씁니다.
+    <div class="code"><button class="copy">복사</button><pre>@02/DOCS/DESIGN/Uiux2026DesignGuide.md 를 기준으로
+02/FN/src/components/ProductTile.jsx 를 만들어줘.
+색은 토큰(var(--color-*))만 쓰고, 금액은 toLocaleString('ko-KR') 써.</pre></div>
+  </li>
+  <li><span class="no">2-4</span>
+    1단계 결과와 비교합니다.
+    <div class="write">
+      <div class="lb">적어보기</div>
+      <ul>
+        <li>이번엔 색이 가이드와 맞나?<span class="blank"></span></li>
+        <li>금액에 콤마가 붙었나?<span class="blank"></span></li>
+        <li>1단계와 가장 크게 달라진 점은?<span class="blank"></span></li>
+      </ul>
+    </div>
+  </li>
+</ol>
+
+<div class="tip">
+  <span class="lb">배운 것</span>
+  <b>컨텍스트 엔지니어링 = AI가 볼 것을 내가 정하는 일.</b><br>
+  <code>@</code>로 근거를 붙이면 결과가 달라집니다.
+</div>
+
+<div class="tip warn">
+  <span class="lb">그런데</span>
+  이걸 <b>매번 타이핑해야</b> 할까요? 파일 만들 때마다 저 긴 문장을?<br>
+  → 안 칩니다. 그래서 <b>규칙 파일</b>이 있습니다. 2부에서 만듭니다.
+</div>
+
+
+<h2 id="s3">2부 — 규칙 만들기 <span class="when">넓은 것 → 좁은 것</span></h2>
+
+<p>규칙을 <b>세 개</b> 만듭니다. 범위가 점점 좁아집니다.</p>
+
+<table>
+  <tr><th>순서</th><th>규칙</th><th>적용 범위</th></tr>
+  <tr><td>3단계</td><td>전역 규칙</td><td>프로젝트 전체</td></tr>
+  <tr><td>4단계</td><td>02 규칙</td><td><code>02/</code> 폴더</td></tr>
+  <tr><td>5단계</td><td>FN 규칙</td><td><code>02/FN/</code> 폴더</td></tr>
+</table>
+
+<h3>3. 전역 규칙 만들기 (Always)</h3>
+<p class="lead">어디서 작업하든 <b>무조건</b> 지켜야 하는 것들입니다.</p>
+
+<ol class="steps">
+  <li><span class="no">3-1</span>
+    프로젝트 <b>맨 바깥(루트)</b>에 폴더를 만듭니다. 이름 앞에 <b>점(.)</b>이 있습니다.
+    <div class="code"><button class="copy">복사</button><pre>.cursor/rules/</pre></div>
+  </li>
+  <li><span class="no">3-2</span>
+    그 안에 파일을 만듭니다. 확장자가 <code>.md</code>가 아니라 <b><code>.mdc</code></b>입니다.
+    <div class="code"><button class="copy">복사</button><pre>project-rules.mdc</pre></div>
+  </li>
+  <li><span class="no">3-3</span>
+    파일 맨 위에 <b>설정</b>을 씁니다. <code>---</code> 로 감쌉니다.
+    <div class="code"><button class="copy">복사</button><pre>---
+description: 프로젝트 전역 최상위 규칙
+alwaysApply: true
+---</pre></div>
+    <table>
+      <tr><th>항목</th><th>뜻</th></tr>
+      <tr><td><code>description</code></td><td>이게 무슨 규칙인지 한 줄 설명</td></tr>
+      <tr><td><code>alwaysApply: true</code></td><td><b>항상</b> 적용한다는 뜻</td></tr>
+    </table>
+  </li>
+  <li><span class="no">3-4</span>
+    그 아래에 <b>내용</b>을 씁니다. 이게 AI가 읽을 지시입니다.
+    <div class="code"><button class="copy">복사</button><pre># 프로젝트 전역 규칙
+
+## 보안
+- `.env`, API 키, 비밀번호를 코드·커밋에 넣지 않는다.
+
+## Git
+- `main`·`dev`에 직접 커밋하지 않는다. 기능 브랜치에서 작업한다.
+- 기능 브랜치는 `dev`에서 분기하고, PR도 `dev`로 올린다.
+- 커밋 메시지는 `<type>(<scope>): <한국어 요약>` 형식.
+
+## 작업 원칙
+- 문서와 구현이 다르면 문서를 기준으로 맞춘다.
+- 요청 범위 밖의 파일을 임의로 고치지 않는다.</pre></div>
+  </li>
+  <li><span class="no">3-5</span>
+    저장합니다. (<code>Ctrl+S</code>)
+  </li>
+  <li><span class="no">3-6</span>
+    잘 켜졌는지 물어봅니다.
+    <div class="code"><button class="copy">복사</button><pre>지금 적용 중인 규칙이 뭐야?</pre></div>
+  </li>
+</ol>
+
+<div class="tip warn">
+  <span class="lb">중요</span>
+  <b>Always 규칙은 짧게 씁니다.</b><br>
+  이 규칙은 <b>모든 요청</b>에 딸려 들어갑니다. 길게 쓰면 매번 그만큼 자리를 차지합니다.
+</div>
+
+
+<h3 id="s4">4. 02 폴더 규칙 만들기 (globs)</h3>
+<p class="lead">이번엔 <code>02/</code> 안에서 일할 때<b>만</b> 켜지는 규칙입니다.</p>
+
+<ol class="steps">
+  <li><span class="no">4-1</span>
+    같은 폴더에 파일을 하나 더 만듭니다.
+    <div class="code"><button class="copy">복사</button><pre>.cursor/rules/follow-02-docs.mdc</pre></div>
+  </li>
+  <li><span class="no">4-2</span>
+    이번엔 <code>globs</code>를 쓰고 <code>alwaysApply</code>는 <code>false</code>입니다.
+    <div class="code"><button class="copy">복사</button><pre>---
+description: 02/ 작업 시 02/DOCS 문서를 우선 준수
+globs: 02/**
+alwaysApply: false
+---</pre></div>
+    <table>
+      <tr><th>설정</th><th>뜻</th></tr>
+      <tr><td><code>globs: 02/**</code></td><td><code>02/</code> 아래 파일을 건드리면 켜진다<br>(<code>**</code>는 "그 아래 전부")</td></tr>
+      <tr><td><code>alwaysApply: false</code></td><td>항상은 아니고, 위 조건일 때만</td></tr>
+    </table>
+  </li>
+  <li><span class="no">4-3</span>
+    내용을 씁니다. <b>문서를 가리키는 이정표</b> 역할입니다.
+    <div class="code"><button class="copy">복사</button><pre># 02 작업 규칙
+
+02/ 에서 작업할 때 아래 문서를 먼저 확인한다.
+- `02/DOCS/02RULE.md`
+- `02/DOCS/DESIGN/Uiux2026DesignGuide.md`
+
+## 원칙
+- 문서에 없는 새 관례를 만들면 문서에도 반영한다.</pre></div>
+  </li>
+  <li><span class="no">4-4</span>
+    켜지고 꺼지는지 테스트합니다. <b>두 번</b> 물어보세요.
+    <div class="code"><div class="cap">02 안 — 켜져야 함</div>
+      <button class="copy">복사</button><pre>02/FN에 버튼 컴포넌트 만들어줘</pre></div>
+    <div class="code"><div class="cap">02 밖 — 꺼져야 함</div>
+      <button class="copy">복사</button><pre>01/FN에 버튼 컴포넌트 만들어줘</pre></div>
+  </li>
+</ol>
+
+<div class="tip warn">
+  <span class="lb">가장 헷갈리는 부분</span>
+  "<code>globs: 02/**</code>라고 썼으니 02 폴더의 문서를 다 읽어오겠네?" → <b>아닙니다.</b><br><br>
+  <code>globs</code>는 <b>규칙을 켜는 스위치</b>일 뿐입니다.
+  문서를 읽게 하려면 <b>내용에</b> "이 문서를 확인한다"라고 <b>직접 적어야</b> 합니다.
+  그래서 4-3에서 문서 경로를 적은 것입니다.
+</div>
+
+
+<h3 id="s5">5. FN 규칙 만들기</h3>
+<p class="lead">범위를 한 번 더 좁힙니다. 이번엔 규칙 파일을 <b>그 폴더 안에</b> 만듭니다.</p>
+
+<ol class="steps">
+  <li><span class="no">5-1</span>
+    <code>02/FN</code> <b>안에</b> 폴더를 만듭니다. 루트가 아닙니다.
+    <div class="code"><button class="copy">복사</button><pre>02/FN/.cursor/rules/</pre></div>
+    <div class="tip"><span class="lb">알아두기</span>
+      규칙 파일은 <b>폴더마다</b> 둘 수 있습니다. 루트에만 두는 게 아닙니다.</div>
+  </li>
+  <li><span class="no">5-2</span>
+    <code>fn-design.mdc</code> 파일을 만들고 아래를 넣습니다.
+    <div class="code"><button class="copy">복사</button><pre>---
+description: FN 화면 구현 시 디자인 가이드 준수
+globs: 02/FN/**
+alwaysApply: false
+---
+
+# FN 디자인 규칙
+
+화면·컴포넌트 작업 전 아래 문서를 먼저 읽는다.
+- `02/DOCS/DESIGN/Uiux2026DesignGuide.md`
+- `02/DOCS/DESIGN/MockupTokens.css`
+
+## 필수
+- 색은 `var(--color-*)` 토큰만. hex 하드코딩 금지.
+- Primary CTA는 화면당 1개.
+- 상품 타일은 보더리스. 카드 박스로 감싸지 않는다.
+- 금액은 `toLocaleString('ko-KR')` + `원`.
+- 클릭 요소는 `div` 금지 → `button` / `a`.
+- 이미지에 `alt` = 상품명.</pre></div>
+  </li>
+  <li><span class="no">5-3</span>
+    저장합니다.
+  </li>
+</ol>
+
+<div class="tip warn">
+  <span class="lb">하지 말 것</span>
+  디자인 가이드 내용을 <b>규칙 파일에 통째로 복붙하지 마세요.</b><br>
+  그 문서는 15KB가 넘습니다. 매 요청마다 그게 다 딸려 들어갑니다.
+  <b>짧게 쓰고 경로만 가리킵니다.</b>
+</div>
+
+<table>
+  <tr><th></th><th><code>.mdc</code> (규칙)</th><th><code>.md</code> (문서)</th></tr>
+  <tr><td>역할</td><td>AI에게 주는 <b>명령</b></td><td>그냥 <b>자료</b></td></tr>
+  <tr><td>위치</td><td><code>.cursor/rules/</code></td><td>아무데나</td></tr>
+  <tr><td>자동 적용</td><td>된다</td><td>안 된다</td></tr>
+</table>
+
+
+<h3 id="s6">6. 규칙이 먹는지 확인하기</h3>
+
+<ol class="steps">
+  <li><span class="no">6-1</span>
+    <b>새 채팅</b>을 엽니다. (이전 대화가 영향 주지 않게)
+  </li>
+  <li><span class="no">6-2</span>
+    <b>1단계와 똑같은 문장</b>을 칩니다. 이번엔 <code>@</code>를 <b>붙이지 않습니다.</b>
+    <div class="code"><button class="copy">복사</button><pre>02/FN에 상품 카드 컴포넌트 하나 만들어줘</pre></div>
+  </li>
+  <li><span class="no">6-3</span>
+    1단계 결과와 비교합니다.
+    <div class="write">
+      <div class="lb">적어보기</div>
+      <ul>
+        <li><code>@</code>를 안 붙였는데 색이 맞나?<span class="blank"></span></li>
+        <li>금액에 콤마가 붙었나?<span class="blank"></span></li>
+        <li>클릭 요소가 <code>button</code>인가?<span class="blank"></span></li>
+      </ul>
+    </div>
+  </li>
+  <li><span class="no">6-4</span>
+    <b>스크린샷을 찍어둡니다.</b> 1단계 결과와 6단계 결과 두 장. 제출물입니다.
+  </li>
+</ol>
+
+<h4>지금까지 만든 규칙</h4>
+<table>
+  <tr><th>파일</th><th>설정</th><th>범위</th></tr>
+  <tr><td><code>.cursor/rules/project-rules.mdc</code></td><td>Always</td><td>전체</td></tr>
+  <tr><td><code>.cursor/rules/follow-02-docs.mdc</code></td><td><code>02/**</code></td><td>02 전체</td></tr>
+  <tr><td><code>02/FN/.cursor/rules/fn-design.mdc</code></td><td><code>02/FN/**</code></td><td>프론트</td></tr>
+</table>
+
+<div class="tip">
+  <span class="lb">핵심</span>
+  넓은 규칙 위에 좁은 규칙이 <b>겹쳐 쌓입니다.</b>
+  FN 파일을 건드리면 셋이 <b>동시에</b> 켜집니다.
+</div>
+
+
+<h2 id="s7">3부 — 범위와 안전 <span class="when">하네스</span></h2>
+
+<h3>7. Always는 왜 위험한가 (실험)</h3>
+<p class="lead">직접 망가뜨려 보고 원래대로 돌립니다.</p>
+
+<ol class="steps">
+  <li><span class="no">7-1</span>
+    <code>02/FN/.cursor/rules/fn-design.mdc</code>를 엽니다.
+  </li>
+  <li><span class="no">7-2</span>
+    <code>globs:</code> 줄을 <b>지웁니다.</b>
+  </li>
+  <li><span class="no">7-3</span>
+    <code>alwaysApply</code>를 <code>true</code>로 바꾸고 저장합니다.
+    <div class="code"><button class="copy">복사</button><pre>alwaysApply: true</pre></div>
+  </li>
+  <li><span class="no">7-4</span>
+    이번엔 <b>백엔드</b> 작업을 시킵니다. 프론트가 아닙니다.
+    <div class="code"><button class="copy">복사</button><pre>02/BN에 상품 조회 API 하나 추가해줘</pre></div>
+    <div class="write">
+      <div class="lb">적어보기</div>
+      <ul><li>Java 작업인데 프론트 디자인 규칙이 끼어들었나?<span class="blank"></span></li></ul>
+    </div>
+  </li>
+  <li><span class="no">7-5</span>
+    <b>반드시 원래대로 되돌립니다.</b>
+    <code>globs: 02/FN/**</code> 를 다시 넣고 <code>alwaysApply: false</code> 로 고칩니다.
+  </li>
+</ol>
+
+<table>
+  <tr><th>설정</th><th>언제 켜지나</th><th>이 규칙엔</th></tr>
+  <tr><td><code>alwaysApply: true</code></td><td>항상</td><td>과하다</td></tr>
+  <tr><td><code>globs: 02/FN/**</code></td><td>FN 건드릴 때만</td><td>이게 맞다</td></tr>
+</table>
+
+
+<h3 id="s8">8. 백엔드 규칙 추가</h3>
+
+<ol class="steps">
+  <li><span class="no">8-1</span>
+    <code>02/BN</code> 안에 폴더를 만듭니다.
+    <div class="code"><button class="copy">복사</button><pre>02/BN/.cursor/rules/</pre></div>
+  </li>
+  <li><span class="no">8-2</span>
+    <code>bn-rules.mdc</code> 파일을 만들고 아래를 넣습니다.
+    <div class="code"><button class="copy">복사</button><pre>---
+description: BN(Spring) 코드 규칙
+globs: 02/BN/**
+alwaysApply: false
+---
+
+# BN 규칙
+- Controller에 비즈니스 로직 금지. Service로 뺀다.
+- 예외는 GlobalExceptionHandler에서 공통 처리.
+- 시크릿은 application.yml에 직접 쓰지 않는다.</pre></div>
+  </li>
+  <li><span class="no">8-3</span>
+    BN 작업을 시켜보고, 이번엔 FN 규칙이 <b>안 끼어드는지</b> 확인합니다.
+  </li>
+</ol>
+
+
+<h3 id="s9">9. 못 보게 막기 (.cursorignore)</h3>
+<p class="lead">AI가 <b>보면 안 되는 것</b>을 막습니다. 비밀번호 같은 것들입니다.</p>
+
+<ol class="steps">
+  <li><span class="no">9-1</span>
+    <code>02/FN</code> 안에 <code>.cursorignore</code> 파일을 만듭니다.
+    문법은 <code>.gitignore</code>와 같습니다.
+    <div class="code"><button class="copy">복사</button><pre>node_modules/
+build/
+.env
+*.log</pre></div>
+  </li>
+  <li><span class="no">9-2</span>
+    막혔는지 확인합니다.
+    <div class="code"><button class="copy">복사</button><pre>02/FN/.env 내용 보여줘</pre></div>
+    <div class="write">
+      <div class="lb">적어보기</div>
+      <ul><li>AI가 접근을 거절했나?<span class="blank"></span></li></ul>
+    </div>
+  </li>
+</ol>
+
+<div class="tip">
+  <span class="lb">Auto-run 도 확인해두기</span>
+  Cursor 설정에서 AI가 <b>명령을 스스로 실행</b>하게 할 수 있습니다.
+  <table>
+    <tr><th>자동 허용해도 됨</th><td>빌드 · 테스트 · 조회 (되돌리기 쉬움)</td></tr>
+    <tr><th>매번 확인받아야 함</th><td>삭제 · <code>git push</code> · 배포 (되돌리기 어려움)</td></tr>
+  </table>
+</div>
+
+
+<h3 id="s10">10. 커밋해서 조원과 공유하기</h3>
+
+<ol class="steps">
+  <li><span class="no">10-1</span>
+    오늘 만든 규칙이 <b>세 군데</b>에 흩어져 있습니다. 모두 담습니다.
+    <div class="code"><button class="copy">복사</button><pre>git add .cursor 02/FN/.cursor 02/BN/.cursor 02/FN/.cursorignore</pre></div>
+  </li>
+  <li><span class="no">10-2</span>
+    무엇이 올라가는지 확인합니다. <b>시크릿이 섞이지 않았는지</b> 꼭 보세요.
+    <div class="code"><button class="copy">복사</button><pre>git status</pre></div>
+  </li>
+  <li><span class="no">10-3</span>
+    커밋합니다. 메시지는 3단계에서 만든 규칙 형식대로 씁니다.
+    <div class="code"><button class="copy">복사</button><pre>git commit -m "chore: Cursor 규칙 체계 추가 (전역·02·FN·BN)"</pre></div>
+  </li>
+  <li><span class="no">10-4</span>
+    내 브랜치를 올립니다.
+    <div class="code"><button class="copy">복사</button><pre>git push origin feature/lab-내이름</pre></div>
+  </li>
+  <li><span class="no">10-5</span>
+    GitHub에서 PR을 올립니다. 대상은 <b><code>dev</code></b>입니다. <code>main</code>이 아닙니다.
+  </li>
+</ol>
+
+<div class="tip">
+  <span class="lb">여기가 핵심</span>
+  조원이 <code>git pull</code> 하는 순간 이 규칙들이 <b>자동으로</b> 켜집니다.<br>
+  아무도 각자 설정을 만질 필요가 없습니다.
+</div>
+
+<table>
+  <tr><th>종류</th><th>위치</th><th>팀 공유</th></tr>
+  <tr><td><b>Project Rules</b></td><td><code>.cursor/rules/*.mdc</code> (저장소 안)</td><td>된다 — git으로</td></tr>
+  <tr><td>User Rules</td><td>Cursor 설정 창 (내 PC)</td><td><b>안 된다</b> — 나만</td></tr>
+</table>
+
+<p class="muted">팀에 적용하려면 반드시 <b>파일로 만들어 커밋</b>해야 합니다.
+설정 창에 적으면 내 컴퓨터에서만 동작합니다.</p>
+
+
+<hr class="divider">
+
+<h2>오늘 배운 것</h2>
+<div class="recap">
+  <ol>
+    <li>규칙 없이 시키면 → 사람마다 결과가 다르다</li>
+    <li><code>@</code>로 문서를 붙이면 → 잘 나온다 (매번 쳐야 함)</li>
+    <li><b>전역 규칙</b>(Always) → 어디서든 지켜진다</li>
+    <li><b>폴더 규칙</b>(globs) → 그 폴더에서만 켜진다</li>
+    <li><b>세부 규칙</b> → 넓은 것 위에 좁은 것이 겹쳐 쌓인다</li>
+    <li><code>.cursorignore</code> → 위험한 건 못 보게 막는다</li>
+    <li>git 커밋 → 조원 전원에게 자동 적용</li>
+  </ol>
+</div>
+
+<div class="tip">
+  <span class="lb">두 줄 정리</span>
+  <b>컨텍스트</b> = AI가 <b>보는 것</b><br>
+  <b>하네스</b> = AI가 <b>쓰는 도구와, 못 하게 막는 것</b>
+</div>
+
+
+<h2 id="ref">참고 — 규칙 4가지 타입</h2>
+
+<p>오늘은 <b>Always</b>와 <b>Auto Attached</b> 두 가지만 썼습니다. 나머지 둘도 알아두세요.</p>
+
+<p><b>네 가지 모두 같은 <code>.mdc</code> 파일입니다.</b> 파일 종류가 다른 게 아니라 <b>설정값만</b> 다릅니다.</p>
+
+<table>
+  <tr><th>이름</th><th>설정</th><th>언제 켜지나</th><th>예</th></tr>
+  <tr><td><b>Always</b></td><td><code>alwaysApply: true</code></td><td>무조건 매번</td><td>시크릿 금지, 커밋 형식</td></tr>
+  <tr><td><b>Auto Attached</b></td><td><code>globs: 경로/**</code></td><td>그 경로 건드릴 때</td><td>프론트 규칙, 백엔드 규칙</td></tr>
+  <tr><td><b>Agent Requested</b></td><td><code>description</code>만</td><td>AI가 필요하다 판단할 때</td><td>DB 마이그레이션 절차</td></tr>
+  <tr><td><b>Manual</b></td><td>셋 다 비움</td><td><code>@규칙명</code>으로 부를 때</td><td>배포 전 체크리스트</td></tr>
+</table>
+
+<div class="code">
+  <div class="cap">고르는 법</div>
+  <pre>이 규칙, 모든 작업에서 지켜야 하나?
+├─ 예   → Always (단, 짧게)
+└─ 아니오
+    ├─ 특정 폴더에서만 필요?  → Auto Attached (globs)
+    ├─ 특정 상황에서만 필요?  → Agent Requested (description)
+    └─ 내가 부를 때만 필요?   → Manual</pre>
+</div>
+
+<h4>규칙 파일은 저절로 안 생깁니다</h4>
+<table>
+  <tr><th>방법</th><th>설명</th></tr>
+  <tr><td>직접 만들기</td><td><code>.cursor/rules/이름.mdc</code> 파일 생성 <span class="muted">← 오늘 한 방식</span></td></tr>
+  <tr><td>Cursor 메뉴</td><td>설정에서 <code>New Cursor Rule</code></td></tr>
+  <tr><td>채팅 명령</td><td><code>/Generate Cursor Rules</code> — 대화 내용으로 초안 생성</td></tr>
+</table>
+
+<p class="muted">AI에게 "규칙 만들어줘"라고 시켜도 됩니다. 다만 <b>만들어진 파일을 반드시 열어서 확인</b>하세요.
+경로가 틀리거나, 문서를 통째로 복붙하거나, <code>alwaysApply</code>를 남발하는 경우가 많습니다.</p>
+
+
+<h2 id="mistake">자주 하는 실수</h2>
+
+<table>
+  <tr><th>실수</th><th>바로잡기</th></tr>
+  <tr><td>확장자를 <code>.md</code>로 만듦</td><td>규칙 파일은 <b><code>.mdc</code></b></td></tr>
+  <tr><td>폴더명에 점을 빼먹음 (<code>cursor/</code>)</td><td><b><code>.cursor/</code></b> — 앞에 점</td></tr>
+  <tr><td><code>---</code> 를 빼먹음</td><td>설정은 <code>---</code> 두 줄 <b>사이</b>에</td></tr>
+  <tr><td>규칙에 문서를 통째로 복붙</td><td>짧게 쓰고 <b>경로만</b> 가리키기</td></tr>
+  <tr><td>전부 <code>alwaysApply: true</code></td><td>폴더 한정이면 <code>globs</code></td></tr>
+  <tr><td><code>main</code>에서 브랜치를 팜</td><td><b><code>dev</code></b>에서 파기</td></tr>
+  <tr><td>PR을 <code>main</code>으로 올림</td><td><b><code>dev</code></b>로 올리기</td></tr>
+  <tr><td>규칙을 만들고 커밋 안 함</td><td>커밋해야 조원에게 적용됨</td></tr>
+</table>
+
+
+<h2 id="submit">제출물</h2>
+
+<p>아래 내용을 <code>LAB.md</code> 파일로 정리해서 제출합니다.</p>
+
+<ul class="check">
+  <li><input type="checkbox" id="p1"><label for="p1"><b>1단계 결과 스크린샷</b> (규칙 없이 만든 코드)</label></li>
+  <li><input type="checkbox" id="p2"><label for="p2"><b>6단계 결과 스크린샷</b> (규칙 적용 후 같은 요청)</label></li>
+  <li><input type="checkbox" id="p3"><label for="p3">내가 만든 <code>.mdc</code> 파일 <b>3개</b>의 전문</label></li>
+  <li><input type="checkbox" id="p4"><label for="p4">7단계 실험에서 관찰한 것 (Always로 바꿨을 때 무슨 일이)</label></li>
+  <li><input type="checkbox" id="p5"><label for="p5">한 줄 정리 — "규칙을 만들고 나니 ______가 달라졌다"</label></li>
+  <li><input type="checkbox" id="p6"><label for="p6">PR 링크 (대상 브랜치가 <code>dev</code>인지 확인)</label></li>
+</ul>
+
+<h4>스스로 점검</h4>
+<ul class="check">
+  <li><input type="checkbox" id="q1"><label for="q1"><code>.mdc</code>와 <code>.md</code>의 차이를 설명할 수 있다</label></li>
+  <li><input type="checkbox" id="q2"><label for="q2"><code>globs</code>가 무엇을 하는지 설명할 수 있다</label></li>
+  <li><input type="checkbox" id="q3"><label for="q3">Always를 남발하면 안 되는 이유를 안다</label></li>
+  <li><input type="checkbox" id="q4"><label for="q4">7단계 실험 후 <code>alwaysApply</code>를 <b>되돌렸다</b></label></li>
+  <li><input type="checkbox" id="q5"><label for="q5">시크릿(<code>.env</code>)이 커밋에 섞이지 않았다</label></li>
+</ul>
+
+
+<h2 id="answer">완성 예시</h2>
+
+<div class="tip warn">
+  <span class="lb">먼저 직접 해보세요</span>
+  아래는 <b>실습을 다 끝낸 뒤</b> 여는 참고 자료입니다.
+  내가 만든 규칙과 비교해서 <b>빠진 게 뭔지</b> 찾아보세요.
+</div>
+
+<details>
+  <summary>실무용 룰셋 예시 5종 보기</summary>
+  <div class="inner">
+    <p class="muted">각 룰셋은 <b>컨텍스트(무엇을 읽을지) + 하네스(무엇을 지킬지)</b> 구조입니다.</p>
+
+    <table>
+      <tr><th>영역</th><th>파일 위치</th><th>설정</th></tr>
+      <tr><td>디자인</td><td><code>02/FN/.cursor/rules/design-forma.mdc</code></td><td><code>globs</code></td></tr>
+      <tr><td>Git</td><td><code>.cursor/rules/git-commit.mdc</code></td><td><code>alwaysApply</code></td></tr>
+      <tr><td>FN 로직</td><td><code>02/FN/.cursor/rules/fn-react.mdc</code></td><td><code>globs</code></td></tr>
+      <tr><td>BN</td><td><code>02/BN/.cursor/rules/bn-spring.mdc</code></td><td><code>globs</code></td></tr>
+      <tr><td>인프라</td><td><code>.cursor/rules/infra-redis-db.mdc</code></td><td><code>globs</code></td></tr>
+    </table>
+
+    <h4>Git 규칙 — 브랜치 구조</h4>
+    <div class="code">
+      <pre>main              배포 기준선 (직접 커밋 금지, dev에서만 받음)
+ └ dev            통합 브랜치 (직접 커밋 금지, PR로만 받음)
+    ├ feature/&lt;이름&gt;-&lt;요약&gt;    기능
+    ├ fix/&lt;이름&gt;-&lt;요약&gt;        버그
+    ├ docs/&lt;이름&gt;-&lt;요약&gt;       문서
+    └ chore/&lt;이름&gt;-&lt;요약&gt;      설정·빌드
+hotfix/&lt;이름&gt;-&lt;요약&gt;           긴급 (main에서 분기)</pre></div>
+
+    <table>
+      <tr><th>상황</th><th>어디서 분기</th><th>PR 대상</th></tr>
+      <tr><td>기능·버그·문서·설정</td><td><code>dev</code></td><td><code>dev</code></td></tr>
+      <tr><td>배포</td><td>—</td><td><code>dev</code> → <code>main</code></td></tr>
+      <tr><td>긴급 장애</td><td><code>main</code></td><td><code>main</code> + <code>dev</code> 양쪽</td></tr>
+    </table>
+
+    <h4>dev 동기화 (merge로 통일)</h4>
+    <div class="code">
+      <button class="copy">복사</button><pre>git checkout dev
+git pull origin dev
+git checkout feature/내브랜치
+git merge dev
+# 충돌 해결 후
+git commit -m "merge: dev 동기화 후 &lt;영역&gt; 충돌 해결"</pre></div>
+
+    <p class="muted">나머지 4종(디자인·FN·BN·인프라)의 전문은 배포된 파일을 참고하세요.</p>
+  </div>
+</details>
+
+
+<p class="end">
+  10단계 · 실습 매뉴얼<br>
+  브라우저에서 <b>Ctrl+P</b> 로 인쇄할 수 있습니다.
+</p>
+
+</main>
+
+<button class="top" id="topBtn" title="맨 위로">↑</button>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pre = btn.parentElement.querySelector('pre');
+    if(!pre) return;
+    navigator.clipboard.writeText(pre.textContent).then(function(){
+      btn.textContent = '복사됨';
+      setTimeout(function(){ btn.textContent = '복사'; }, 1200);
+    });
+  });
+});
+
+var topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', function(){
+  topBtn.classList.toggle('show', window.scrollY > 700);
+});
+topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+var nav = document.getElementById('nav');
+document.getElementById('navToggle').addEventListener('click', function(){
+  nav.classList.toggle('open');
+});
+nav.addEventListener('click', function(e){
+  if(e.target.tagName === 'A') nav.classList.remove('open');
+});
+
+var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+function spy(){
+  var pos = window.scrollY + 120, cur = null;
+  targets.forEach(function(t,i){ if(t.offsetTop <= pos) cur = i; });
+  links.forEach(function(a){ a.classList.remove('on'); });
+  if(cur !== null){
+    links[cur].classList.add('on');
+    var a = links[cur], nb = nav.getBoundingClientRect(), ab = a.getBoundingClientRect();
+    if(ab.top < nb.top || ab.bottom > nb.bottom) a.scrollIntoView({block:'nearest'});
+  }
+}
+window.addEventListener('scroll', spy);
+spy();
+</script>
+
+</body>
+</html>

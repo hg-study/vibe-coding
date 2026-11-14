@@ -1,0 +1,26 @@
+---
+description: FN 작업 시 DOCS 문서를 우선 준수
+globs: FN/**
+alwaysApply: false
+---
+
+# FN 작업 규칙
+
+## FN 에서 작업할 때 아래 문서를 먼저 확인한다.
+- `DOCS/DESIGN/Uiux2026DesignGuide.md`
+- `DOCS/DESIGN/MockupTokens.css`
+- `DOCS\DESIGN\Mockups`
+
+
+## 필수
+- 색은 `var(--color-*)` 토큰만. hex 하드코딩 금지.
+- Primary CTA는 화면당 1개.
+- 상품 타일은 보더리스. 카드 박스로 감싸지 않는다.
+- 금액은 `toLocaleString('ko-KR')` + `원`.
+- 클릭 요소는 `div` 금지 → `button` / `a`.
+- 이미지에 `alt` = 상품명.
+- 디자인 Mockups폴더 내 이미지 및 html 디자인을 적극 따를 것
+- JSX 파일 생성이후 App.js 에 라우팅 기본 적용
+
+## 원칙
+- 문서에 없는 새 관례를 만들면 문서에도 반영한다.
