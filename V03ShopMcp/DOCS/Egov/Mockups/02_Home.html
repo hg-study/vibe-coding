@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FORMA — 홈 (Egov 적응)</title>
+  <link rel="stylesheet" href="../Tokens.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="./02_Home.html">FORMA</a>
+      <nav class="nav" aria-label="주 메뉴">
+        <a class="is-active" href="#">신상품</a>
+        <a href="#">의류</a>
+        <a href="#">가방</a>
+        <a href="#">슈즈</a>
+        <a href="#">세일</a>
+      </nav>
+      <div class="header-actions">
+        <div class="search-field" role="search">
+          <input type="search" placeholder="검색" aria-label="상품 검색" />
+        </div>
+        <a class="btn btn-text btn-sm" href="#">로그인</a>
+        <a class="btn btn-outline btn-sm" href="./04_Cart.html">장바구니 3</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-mall" aria-label="시즌 히어로">
+      <p style="font-weight:700;letter-spacing:0.04em;font-size:13px">FORMA · WINTER</p>
+      <h1>겨울을 입는<br />가장 고요한 방식</h1>
+      <p>아우터·니트 셀렉션. 3만 원 이상 무료배송, 30일 교환.</p>
+      <a class="btn btn-primary btn-lg" href="#recommend">쇼핑하기</a>
+    </section>
+
+    <div class="alert alert-info">Egov <strong>헤더·버튼·배지·그리드</strong> 패턴을 쇼핑몰 홈에 적용한 Mockups입니다.</div>
+
+    <h2 class="section-title" id="recommend">추천 상품</h2>
+    <div class="product-grid">
+      <article class="product-tile">
+        <a class="product-tile__media" href="./03_ProductDetail.html">
+          <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=600&q=80" alt="유틸리티 다운 재킷 올리브" />
+        </a>
+        <span class="badge badge-sale">SALE</span>
+        <h3 class="product-tile__name">유틸리티 다운 재킷 올리브</h3>
+        <p class="product-tile__price"><span class="price-rate">31%</span>129,000원</p>
+      </article>
+      <article class="product-tile">
+        <a class="product-tile__media" href="./03_ProductDetail.html">
+          <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80" alt="메리노 울 크루넥 니트" />
+        </a>
+        <span class="badge badge-new">NEW</span>
+        <h3 class="product-tile__name">메리노 울 크루넥 니트</h3>
+        <p class="product-tile__price">89,000원</p>
+      </article>
+      <article class="product-tile">
+        <a class="product-tile__media" href="./03_ProductDetail.html">
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80" alt="미니멀 크로스백 블랙" />
+        </a>
+        <h3 class="product-tile__name">미니멀 크로스백 블랙</h3>
+        <p class="product-tile__price">72,000원</p>
+      </article>
+      <article class="product-tile">
+        <a class="product-tile__media" href="./03_ProductDetail.html">
+          <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80" alt="레더 첼시 부츠" />
+        </a>
+        <h3 class="product-tile__name">레더 첼시 부츠 브라운</h3>
+        <p class="product-tile__price">158,000원</p>
+      </article>
+    </div>
+
+    <ul class="pagination" aria-label="목록 페이지">
+      <li><span class="is-current">1</span></li>
+      <li><a href="#">2</a></li>
+      <li><a href="#">3</a></li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="brand">FORMA</div>
+      <p>배송 · CS · 이용약관 · 개인정보처리방침</p>
+    </div>
+  </footer>
+</body>
+</html>

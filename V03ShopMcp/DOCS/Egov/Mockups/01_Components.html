@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FORMA × Egov — 컴포넌트 Mockups</title>
+  <link rel="stylesheet" href="../Tokens.css" />
+</head>
+<body>
+  <div class="gov-banner">Egov 디자인시스템 컴포넌트를 FORMA 쇼핑몰에 맞게 선별·적응한 Mockups입니다.</div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="./02_Home.html">FORMA</a>
+      <nav class="nav" aria-label="주 메뉴">
+        <a class="is-active" href="./01_Components.html">컴포넌트</a>
+        <a href="./02_Home.html">홈</a>
+        <a href="./03_ProductDetail.html">상품상세</a>
+        <a href="./04_Cart.html">장바구니</a>
+        <a href="./05_Checkout.html">결제</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-text btn-sm" href="#">로그인</a>
+        <a class="btn btn-outline btn-sm" href="#">회원가입</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">쇼핑몰 적용 컴포넌트</h1>
+    <p class="guide-note">
+      Figma <strong>style guide + component</strong>에서 커머스에 필요한 항목만 가져왔습니다.
+      공공 Primary 블루는 링크·포커스·정보용, 구매 CTA는 FORMA 제이드를 씁니다.
+    </p>
+
+    <section class="comp-grid">
+      <article class="comp-card" id="color">
+        <h3>컬러</h3>
+        <div class="row">
+          <div><div class="swatch" style="background:#246beb"></div><div class="swatch-label">primary-50</div></div>
+          <div><div class="swatch" style="background:#1d56bc"></div><div class="swatch-label">primary-60</div></div>
+          <div><div class="swatch" style="background:#0b5f66"></div><div class="swatch-label">mall-brand</div></div>
+          <div><div class="swatch" style="background:#e24b3b"></div><div class="swatch-label">mall-accent</div></div>
+          <div><div class="swatch" style="background:#1d1d1d"></div><div class="swatch-label">gray-90</div></div>
+          <div><div class="swatch" style="background:#f0f0f0"></div><div class="swatch-label">gray-10</div></div>
+          <div><div class="swatch" style="background:#eb003b"></div><div class="swatch-label">danger-50</div></div>
+          <div><div class="swatch" style="background:#008a1e"></div><div class="swatch-label">success-50</div></div>
+        </div>
+      </article>
+
+      <article class="comp-card" id="button">
+        <h3>버튼 (액션)</h3>
+        <div class="stack">
+          <div class="row">
+            <button class="btn btn-primary" type="button">장바구니 담기</button>
+            <button class="btn btn-tonal" type="button">위시리스트</button>
+            <button class="btn btn-outline" type="button">계속 쇼핑</button>
+            <button class="btn btn-text" type="button">취소</button>
+            <button class="btn btn-gov" type="button">공공 Primary</button>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary btn-lg" type="button">결제하기</button>
+            <button class="btn btn-primary btn-sm" type="button">담기</button>
+            <button class="btn btn-primary" type="button" disabled>품절</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="comp-card" id="input">
+        <h3>입력 · 선택</h3>
+        <div class="field">
+          <label for="name">수령인</label>
+          <input class="input" id="name" type="text" placeholder="이름 입력" />
+          <span class="hint">배송지에 표시됩니다.</span>
+        </div>
+        <div class="field">
+          <label for="phone">연락처</label>
+          <input class="input is-error" id="phone" type="tel" value="010" />
+          <span class="error">올바른 휴대폰 번호를 입력해 주세요.</span>
+        </div>
+        <div class="field">
+          <label for="size">사이즈</label>
+          <select class="select" id="size">
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" checked /> 마케팅 정보 수신 동의 (선택)</label>
+        <label class="radio"><input type="radio" name="pay" checked /> 신용/체크카드</label>
+        <label class="radio"><input type="radio" name="pay" /> 무통장입금</label>
+      </article>
+
+      <article class="comp-card" id="feedback">
+        <h3>피드백 · 배지 · 알림</h3>
+        <div class="row" style="margin-bottom:16px">
+          <span class="badge badge-sale">SALE</span>
+          <span class="badge badge-new">NEW</span>
+          <span class="badge badge-info">무료배송</span>
+        </div>
+        <div class="stack">
+          <div class="alert alert-info">주문 후 평균 1–2일 내 출고됩니다.</div>
+          <div class="alert alert-success">결제가 완료되었습니다.</div>
+          <div class="alert alert-danger">재고가 부족합니다. 수량을 조정해 주세요.</div>
+        </div>
+        <ol class="stepper" style="margin-top:20px">
+          <li class="is-done">장바구니</li>
+          <li class="is-current">결제</li>
+          <li>완료</li>
+        </ol>
+      </article>
+
+      <article class="comp-card" id="nav">
+        <h3>탐색</h3>
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="./02_Home.html">홈</a><span>/</span>
+          <a href="#">의류</a><span>/</span>
+          <span aria-current="page">아우터</span>
+        </nav>
+        <ul class="tabs" role="tablist">
+          <li><button type="button" role="tab" aria-selected="true">상품정보</button></li>
+          <li><button type="button" role="tab" aria-selected="false">배송/교환</button></li>
+          <li><button type="button" role="tab" aria-selected="false">리뷰</button></li>
+        </ul>
+        <ul class="pagination" aria-label="페이지">
+          <li><a href="#" aria-label="이전">‹</a></li>
+          <li><span class="is-current" aria-current="page">1</span></li>
+          <li><a href="#">2</a></li>
+          <li><a href="#">3</a></li>
+          <li><a href="#" aria-label="다음">›</a></li>
+        </ul>
+      </article>
+
+      <article class="comp-card" id="layout">
+        <h3>레이아웃 — 아코디언 · 모달</h3>
+        <div class="accordion">
+          <details open>
+            <summary>배송 안내</summary>
+            <div class="panel">3만 원 이상 무료배송. 제주·도서산간 추가비 있을 수 있습니다.</div>
+          </details>
+          <details>
+            <summary>교환/반품</summary>
+            <div class="panel">수령 후 7일 이내 미착용·택 부착 상태만 가능합니다.</div>
+          </details>
+        </div>
+        <p class="guide-note" style="margin-top:16px">모달 예시 (Mockups용 정적 미리보기)</p>
+        <div class="modal" style="position:relative;box-shadow:none;border:1px solid var(--color-border);width:100%">
+          <h2>장바구니에 담겼습니다</h2>
+          <p>유틸리티 다운 재킷 올리브 · M</p>
+          <div class="modal-actions">
+            <button class="btn btn-outline" type="button">계속 쇼핑</button>
+            <a class="btn btn-primary" href="./04_Cart.html">장바구니로</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="brand">FORMA</div>
+      <p>Egov 디자인시스템 패턴 적응 Mockups · CS 1588-0000 · 교환/반품 안내</p>
+    </div>
+  </footer>
+</body>
+</html>

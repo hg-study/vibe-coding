@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FORMA — 장바구니 (Egov 적응)</title>
+  <link rel="stylesheet" href="../Tokens.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="./02_Home.html">FORMA</a>
+      <nav class="nav"><a href="./02_Home.html">쇼핑 계속</a></nav>
+      <div class="header-actions">
+        <a class="btn btn-outline btn-sm" href="#">로그인</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <ol class="stepper">
+      <li class="is-current">장바구니</li>
+      <li>결제</li>
+      <li>완료</li>
+    </ol>
+    <h1 class="page-title">장바구니</h1>
+
+    <div class="cart-layout">
+      <section class="panel" aria-label="담긴 상품">
+        <article class="cart-item">
+          <div class="cart-item__thumb">
+            <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=200&q=80" alt="" />
+          </div>
+          <div>
+            <h2 style="font-size:1rem;font-weight:700">유틸리티 다운 재킷 올리브</h2>
+            <p style="color:var(--color-ink-soft);font-size:14px;margin:4px 0 12px">올리브 · M</p>
+            <div class="qty" aria-label="수량">
+              <button type="button" aria-label="감소">−</button>
+              <span>1</span>
+              <button type="button" aria-label="증가">+</button>
+            </div>
+          </div>
+          <div class="cart-item__price" style="font-weight:800">129,000원</div>
+        </article>
+        <article class="cart-item">
+          <div class="cart-item__thumb">
+            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=200&q=80" alt="" />
+          </div>
+          <div>
+            <h2 style="font-size:1rem;font-weight:700">메리노 울 크루넥 니트</h2>
+            <p style="color:var(--color-ink-soft);font-size:14px;margin:4px 0 12px">차콜 · L</p>
+            <div class="qty">
+              <button type="button">−</button><span>1</span><button type="button">+</button>
+            </div>
+          </div>
+          <div style="font-weight:800">89,000원</div>
+        </article>
+        <label class="check" style="margin-top:16px"><input type="checkbox" checked /> 전체 선택</label>
+        <button class="btn btn-text btn-sm" type="button">선택 삭제</button>
+      </section>
+
+      <aside class="summary" aria-label="주문 요약">
+        <div class="summary-row"><span>상품 금액</span><span>218,000원</span></div>
+        <div class="summary-row"><span>배송비</span><span>무료</span></div>
+        <div class="summary-row" style="color:var(--mall-accent)"><span>할인</span><span>−0원</span></div>
+        <div class="summary-total"><span>결제 예정</span><span>218,000원</span></div>
+        <a class="btn btn-primary btn-lg" style="width:100%;margin-top:20px" href="./05_Checkout.html">주문하기</a>
+        <a class="btn btn-outline" style="width:100%;margin-top:8px" href="./02_Home.html">계속 쇼핑</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner"><div class="brand">FORMA</div></div>
+  </footer>
+</body>
+</html>

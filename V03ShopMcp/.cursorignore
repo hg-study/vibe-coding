@@ -1,0 +1,16 @@
+﻿# 워크스페이스 루트(02/) 기준 — Cursor 인덱싱·Agent 컨텍스트 제외
+# docs: https://cursor.com/docs/reference/ignore-file
+
+# FN 의존성·빌드 산출물
+FN/node_modules/
+FN/build/
+
+# FN 환경·로그
+FN/.env
+FN/.env.*
+!FN/.env.example
+FN/*.log
+
+# 잠금·캐시
+FN/package-lock.json
+FN/.cache/

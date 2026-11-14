@@ -1,0 +1,91 @@
+---
+description: Git Flow·커밋 메시지·푸시·PR 협업 규칙
+alwaysApply: true
+---
+
+# 커밋·Git Flow 협업 규칙
+
+다인 협업 전제. **지금 이후 모든 기능 추가/수정 작업은 접두사 브랜치에서만** 진행한다.  
+커밋·푸시·병합요청(PR)은 **사용자가 요청했을 때만** 실행한다.
+
+## 0. 작업 시작 (필수)
+
+코드 수정 **전에** 작업 종류에 맞는 접두사 브랜치를 만들고 체크아웃한다.
+
+1. `git fetch origin` · 현재 브랜치 확인  
+2. `main`/`dev`에 있으면 → 아래 접두사로 **새 브랜치 생성 후 이동**  
+3. 이미 올바른 `feature|fix|hotfix|release|chore|docs|refactor/*`면 그 브랜치에서 계속  
+
+| 작업 종류 | 브랜치 접두사 | 분기 기준 |
+|-----------|---------------|-----------|
+| 기능 추가 | `feature/**` | `dev` |
+| 버그 수정 | `fix/**` | `dev` |
+| 리팩터 | `refactor/**` | `dev` |
+| 문서 | `docs/**` | `dev` |
+| 설정·잡무 | `chore/**` | `dev` |
+| 운영 긴급 | `hotfix/**` | `main` |
+| 릴리스 준비 | `release/**` | `dev` |
+
+이름 예: `feature/fn-wishlist`, `fix/bn-cors`, `docs/design-guide`
+
+## 1. 보호 브랜치
+
+| 브랜치 | 역할 | 직접 커밋·직접 푸시 |
+|--------|------|---------------------|
+| `main` | 배포·릴리스 | ❌ — PR/병합만 |
+| `dev` | 통합 개발선 | ❌ — PR/병합만 |
+
+`main`/`dev`에서 작업·커밋하려 하면 **중단**하고 접두사 브랜치 생성을 안내한다.
+
+## 2. 커밋 메시지
+
+```
+<type>(<scope>): <한국어 요약>
+```
+
+- **type**: `feat` | `fix` | `style` | `refactor` | `docs` | `chore` | `test` | `perf`
+- **scope**: `fn` | `bn` | `db` | `docker` | `docs` | `rules` (선택)
+- 요약: 한글·명령형, 50자 내외. 브랜치 접두사와 type을 맞춘다 (`feature`↔`feat`, `fix`↔`fix`).
+
+## 3. 커밋 전·절차
+
+1. `status` / `diff` / `log` 확인  
+2. 스테이징 금지: `.env`, `.env.*`(`.env.example` 제외), 비밀, `node_modules/`, `build/`, 로그  
+3. 접두사 브랜치가 아니면 커밋하지 않는다  
+
+```
+git add <관련 파일만>
+git commit -m "$(cat <<'EOF'
+<type>(<scope>): <한국어 요약>
+
+EOF
+)"
+git status
+```
+
+- `--no-verify` 금지. amend는 사용자 요청+본인 커밋+미푸시만.
+
+## 4. 푸시 · 병합요청(PR)
+
+작업 완료 후 사용자가 **병합요청**하면:
+
+1. `git fetch origin` 후 `origin/dev`(hotfix는 `origin/main`) 기준으로 최신화  
+2. `git push -u origin HEAD`  
+3. PR 생성 — **기본 base = `dev`** (`gh pr create --base dev`)  
+4. **`main` 병합**: 사용자 명시, `release/*`, `hotfix/*`만. 그 외 `main` 직행 금지  
+5. `hotfix` PR은 `main`에 병합 후 `dev`에도 반영(동기화 PR 또는 back-merge)  
+6. force push: `main`/`dev` 금지. feature는 `--force-with-lease`+사용자 명시만  
+7. PR 본문: Summary + Test plan  
+
+흐름 요약:
+
+```
+dev에서 분기 → feature|fix|… 작업 → 커밋 → push → PR → (리뷰) → dev 병합
+배포 시: release/hotfix → main 병합 (± dev 동기화)
+```
+
+## 5. 협업
+
+- 한 PR = 한 목적  
+- 공유 브랜치 히스토리 rewrite 금지  
+- 훅 실패·충돌 시 보고 후 수정하고 **새 커밋**

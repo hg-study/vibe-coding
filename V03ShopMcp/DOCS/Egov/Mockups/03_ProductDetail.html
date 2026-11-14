@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FORMA — 상품상세 (Egov 적응)</title>
+  <link rel="stylesheet" href="../Tokens.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="./02_Home.html">FORMA</a>
+      <nav class="nav" aria-label="주 메뉴">
+        <a href="./02_Home.html">신상품</a>
+        <a class="is-active" href="#">의류</a>
+        <a href="#">가방</a>
+        <a href="#">슈즈</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-outline btn-sm" href="./04_Cart.html">장바구니 3</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="경로">
+      <a href="./02_Home.html">홈</a><span>/</span>
+      <a href="#">의류</a><span>/</span>
+      <span aria-current="page">아우터</span>
+    </nav>
+
+    <div class="pdp-layout">
+      <div class="product-tile__media" style="aspect-ratio:1;border-radius:8px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=1000&q=80" alt="유틸리티 다운 재킷 올리브" />
+      </div>
+      <div>
+        <span class="badge badge-sale">SALE 31%</span>
+        <h1 class="page-title" style="margin-top:8px">유틸리티 다운 재킷 올리브</h1>
+        <p style="font-size:1.5rem;font-weight:800;margin-bottom:8px">
+          <span class="price-rate">31%</span>129,000원
+          <span style="font-size:1rem;color:var(--color-ink-faint);text-decoration:line-through;font-weight:500;margin-left:8px">189,000원</span>
+        </p>
+        <div class="alert alert-info" style="margin:16px 0">평일 14시 이전 주문 시 당일 출고 · 30일 교환</div>
+
+        <div class="field">
+          <label for="color">색상</label>
+          <select class="select" id="color"><option>올리브</option><option>블랙</option></select>
+        </div>
+        <div class="field">
+          <label for="size">사이즈</label>
+          <select class="select" id="size"><option>M</option><option>L</option><option>XL</option></select>
+        </div>
+
+        <div class="row" style="margin:20px 0">
+          <button class="btn btn-primary btn-lg" type="button">장바구니 담기</button>
+          <button class="btn btn-tonal btn-lg" type="button">위시리스트</button>
+        </div>
+
+        <ul class="tabs" role="tablist">
+          <li><button type="button" aria-selected="true">상품정보</button></li>
+          <li><button type="button" aria-selected="false">배송/교환</button></li>
+          <li><button type="button" aria-selected="false">리뷰</button></li>
+        </ul>
+        <div class="accordion" style="margin-top:16px;border-top:0;border-radius:0 0 8px 8px">
+          <details open>
+            <summary>소재 / 세탁</summary>
+            <div class="panel">겉감 나일론 100% · 충전재 구스다운. 드라이클리닝 권장.</div>
+          </details>
+          <details>
+            <summary>사이즈 가이드</summary>
+            <div class="panel">모델 178cm / 68kg · M 착용.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="brand">FORMA</div>
+      <p>상품문의 · 배송조회 · 교환/반품</p>
+    </div>
+  </footer>
+</body>
+</html>

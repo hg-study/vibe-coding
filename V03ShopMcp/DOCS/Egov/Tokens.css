@@ -1,0 +1,621 @@
+/**
+ * Egov 디자인시스템 → FORMA 쇼핑몰 적응 토큰
+ * 출처: Figma "style guide + component" (TalkToFigma channel)
+ * Pretendard GOV / primary·gray·system 팔레트 기반
+ * 쇼핑몰 Primary CTA는 FORMA 브랜드(제이드)로 매핑 — 공공 primary는 신뢰·링크용
+ */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root {
+  /* ── Gray (Egov) ── */
+  --egov-gray-100: #000000;
+  --egov-gray-90: #1d1d1d;
+  --egov-gray-80: #2d2d2d;
+  --egov-gray-70: #555555;
+  --egov-gray-60: #717171;
+  --egov-gray-50: #8e8e8e;
+  --egov-gray-40: #c6c6c6;
+  --egov-gray-30: #d8d8d8;
+  --egov-gray-20: #e4e4e4;
+  --egov-gray-10: #f0f0f0;
+  --egov-gray-5: #f8f8f8;
+  --egov-gray-0: #ffffff;
+
+  /* ── Primary (Egov 블루 — 링크·포커스·신뢰) ── */
+  --egov-primary-90: #07152f;
+  --egov-primary-80: #0e2b5e;
+  --egov-primary-70: #16408d;
+  --egov-primary-60: #1d56bc;
+  --egov-primary-50: #246beb;
+  --egov-primary-40: #5089ef;
+  --egov-primary-30: #7ba6f3;
+  --egov-primary-20: #a7c4f7;
+  --egov-primary-10: #d3e1fb;
+  --egov-primary-5: #eff5ff;
+
+  /* ── System ── */
+  --egov-danger-50: #eb003b;
+  --egov-danger-60: #d50136;
+  --egov-danger-5: #feecf0;
+  --egov-warning-50: #ffb724;
+  --egov-warning-60: #98690a;
+  --egov-warning-5: #fff8e9;
+  --egov-success-50: #008a1e;
+  --egov-success-60: #006e18;
+  --egov-success-5: #eef7f0;
+  --egov-info-50: #2768ff;
+  --egov-info-5: #e9f0ff;
+
+  /* ── FORMA 쇼핑몰 브랜드 (커머스 CTA) ── */
+  --mall-brand: #0b5f66;
+  --mall-brand-hover: #084a50;
+  --mall-brand-soft: #e6f3f4;
+  --mall-accent: #e24b3b;
+  --mall-bg: #f2f3f5;
+  --mall-surface: #ffffff;
+  --mall-ink: #12141a;
+
+  /* 시맨틱 매핑 */
+  --color-bg: var(--mall-bg);
+  --color-surface: var(--mall-surface);
+  --color-ink: var(--egov-gray-90);
+  --color-ink-soft: var(--egov-gray-70);
+  --color-ink-faint: var(--egov-gray-50);
+  --color-border: var(--egov-gray-30);
+  --color-border-strong: var(--egov-gray-40);
+  --color-link: var(--egov-primary-50);
+  --color-focus: var(--egov-primary-50);
+  --color-cta: var(--mall-brand);
+  --color-cta-hover: var(--mall-brand-hover);
+  --color-danger: var(--egov-danger-50);
+  --color-success: var(--egov-success-50);
+  --color-warning: var(--egov-warning-60);
+
+  --font-sans: 'Pretendard', 'Pretendard GOV', 'Noto Sans KR', sans-serif;
+  --text-display: 2.5rem;
+  --text-title: 1.3125rem; /* 21 — Title L */
+  --text-body: 1.0625rem;  /* 17 — Body M */
+  --text-label: 0.9375rem; /* 15 — Label S */
+  --text-detail: 0.8125rem; /* 13 */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --header-h: 72px;
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  line-height: 1.5;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { color: var(--color-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; cursor: pointer; }
+
+.container {
+  width: min(100% - var(--gutter) * 2, var(--container));
+  margin-inline: auto;
+}
+
+/* ── 공식 배너 (쇼핑몰: 브랜드 신뢰 바 — 선택) ── */
+.gov-banner {
+  background: var(--egov-gray-5);
+  border-bottom: 1px solid var(--egov-gray-20);
+  font-size: var(--text-detail);
+  color: var(--egov-gray-70);
+  padding: 6px var(--gutter);
+  text-align: center;
+}
+
+/* ── Header ── */
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: var(--header-h);
+  width: min(100% - var(--gutter) * 2, var(--container));
+  margin-inline: auto;
+}
+.logo {
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--mall-brand);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  gap: var(--space-4);
+  flex: 1;
+  list-style: none;
+}
+.nav a {
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: var(--text-label);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.nav a:hover,
+.nav a.is-active {
+  background: var(--egov-gray-10);
+  text-decoration: none;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  min-width: 200px;
+  background: var(--color-surface);
+}
+.search-field input {
+  border: 0;
+  outline: 0;
+  flex: 1;
+  font: inherit;
+  font-size: var(--text-label);
+  background: transparent;
+}
+.search-field:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ── Buttons (Egov: solid / tonal / outline / text) ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: var(--text-label);
+  border: 1px solid transparent;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+  text-decoration: none;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.btn-lg { min-height: 56px; padding: 0 24px; font-size: var(--text-body); }
+.btn-sm { min-height: 40px; padding: 0 14px; font-size: var(--text-detail); }
+
+.btn-primary {
+  background: var(--color-cta);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--color-cta-hover); text-decoration: none; color: #fff; }
+.btn-primary:disabled,
+.btn-primary[aria-disabled="true"] {
+  background: var(--egov-gray-20);
+  color: var(--egov-gray-50);
+  cursor: not-allowed;
+}
+
+.btn-tonal {
+  background: var(--mall-brand-soft);
+  color: var(--mall-brand);
+  border-color: var(--mall-brand-soft);
+}
+.btn-tonal:hover { background: var(--egov-primary-10); text-decoration: none; }
+
+.btn-outline {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--egov-gray-40);
+}
+.btn-outline:hover { background: var(--egov-gray-5); text-decoration: none; }
+
+.btn-text {
+  background: transparent;
+  color: var(--color-ink);
+  min-height: 40px;
+}
+.btn-text:hover { background: var(--egov-gray-10); text-decoration: none; }
+
+.btn-gov {
+  background: var(--egov-primary-50);
+  color: #fff;
+}
+.btn-gov:hover { background: var(--egov-primary-60); color: #fff; text-decoration: none; }
+
+/* ── Form ── */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-4); }
+.field label { font-weight: 700; font-size: var(--text-label); }
+.field .hint { font-size: var(--text-detail); color: var(--color-ink-faint); }
+.field .error { font-size: var(--text-detail); color: var(--color-danger); }
+.input,
+.select,
+.textarea {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--egov-gray-40);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.textarea { min-height: 120px; resize: vertical; }
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 0;
+  border-color: var(--egov-primary-50);
+}
+.input.is-error { border-color: var(--color-danger); }
+
+.check,
+.radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--text-label);
+  margin-bottom: var(--space-3);
+}
+.check input,
+.radio input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--egov-primary-50);
+}
+
+/* ── Badge / Alert ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: var(--text-detail);
+  font-weight: 700;
+}
+.badge-sale { background: var(--mall-accent); color: #fff; }
+.badge-new { background: var(--mall-brand-soft); color: var(--mall-brand); }
+.badge-info { background: var(--egov-info-5); color: var(--egov-primary-60); }
+
+.alert {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--egov-gray-5);
+  font-size: var(--text-label);
+}
+.alert-info { background: var(--egov-info-5); border-color: var(--egov-primary-20); }
+.alert-danger { background: var(--egov-danger-5); border-color: #f5a3b5; }
+.alert-success { background: var(--egov-success-5); border-color: #9ed4ab; }
+
+/* ── Breadcrumb / Stepper / Pagination ── */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: var(--text-detail);
+  color: var(--color-ink-soft);
+  margin: var(--space-4) 0;
+}
+.breadcrumb a { color: var(--color-ink-soft); }
+.breadcrumb [aria-current="page"] { color: var(--color-ink); font-weight: 700; }
+
+.stepper {
+  display: flex;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-5) 0;
+  counter-reset: step;
+}
+.stepper li {
+  flex: 1;
+  text-align: center;
+  font-size: var(--text-detail);
+  color: var(--color-ink-faint);
+  padding-bottom: var(--space-3);
+  border-bottom: 3px solid var(--egov-gray-20);
+  font-weight: 600;
+}
+.stepper li.is-done,
+.stepper li.is-current {
+  color: var(--color-ink);
+  border-bottom-color: var(--mall-brand);
+}
+.stepper li.is-current { font-weight: 800; }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  list-style: none;
+  margin: var(--space-6) 0;
+}
+.pagination a,
+.pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pagination a:hover { background: var(--egov-gray-10); }
+.pagination .is-current {
+  background: var(--egov-primary-50);
+  color: #fff;
+}
+
+/* ── Tabs / Accordion / Modal ── */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  gap: 0;
+  list-style: none;
+}
+.tabs button {
+  padding: 14px 20px;
+  border: 0;
+  background: transparent;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.tabs button[aria-selected="true"] {
+  color: var(--egov-primary-50);
+  border-bottom-color: var(--egov-primary-50);
+}
+
+.accordion {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.accordion details + details { border-top: 1px solid var(--color-border); }
+.accordion summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion .panel { padding: 0 20px 16px; color: var(--color-ink-soft); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  z-index: 100;
+}
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  width: min(100%, 480px);
+  padding: var(--space-6);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+}
+.modal h2 { font-size: var(--text-title); margin-bottom: var(--space-3); }
+.modal p { color: var(--color-ink-soft); margin-bottom: var(--space-5); }
+.modal-actions { display: flex; gap: var(--space-3); justify-content: flex-end; }
+
+/* ── Mall product tile (보더리스 + egov 타이포) ── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5) var(--space-4);
+}
+@media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.product-tile { display: flex; flex-direction: column; gap: 8px; }
+.product-tile__media {
+  aspect-ratio: 3/4;
+  background: var(--egov-gray-10);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.product-tile__media img { width: 100%; height: 100%; object-fit: cover; }
+.product-tile__name { font-size: var(--text-body); font-weight: 600; color: var(--color-ink); }
+.product-tile__price { font-weight: 800; }
+.price-rate { color: var(--mall-accent); margin-right: 6px; }
+
+/* ── Layout helpers ── */
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: var(--space-5) 0 var(--space-4);
+}
+.section-title {
+  font-size: var(--text-title);
+  font-weight: 800;
+  margin: var(--space-6) 0 var(--space-4);
+}
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+.summary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  position: sticky;
+  top: 88px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: var(--text-label);
+}
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.cart-layout,
+.checkout-layout,
+.pdp-layout {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+@media (min-width: 900px) {
+  .cart-layout,
+  .checkout-layout { grid-template-columns: 1fr 320px; }
+  .pdp-layout { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
+}
+.cart-item {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.cart-item__thumb {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-sm);
+  background: var(--egov-gray-10);
+  overflow: hidden;
+}
+.cart-item__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--egov-gray-40);
+  border-radius: var(--radius-sm);
+}
+.qty button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  font-size: 1.1rem;
+}
+.qty span { min-width: 36px; text-align: center; font-weight: 700; }
+
+.site-footer {
+  background: var(--egov-gray-90);
+  color: var(--egov-gray-30);
+  padding: var(--space-7) 0;
+  margin-top: var(--space-8);
+  font-size: var(--text-detail);
+}
+.site-footer a { color: var(--egov-gray-20); }
+.site-footer__inner {
+  width: min(100% - var(--gutter) * 2, var(--container));
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-4);
+}
+.site-footer .brand { color: #fff; font-weight: 800; font-size: 1.1rem; }
+
+.guide-note {
+  font-size: var(--text-detail);
+  color: var(--color-ink-soft);
+  background: var(--egov-primary-5);
+  border-left: 4px solid var(--egov-primary-50);
+  padding: 12px 16px;
+  margin: var(--space-4) 0;
+}
+
+.comp-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+.comp-card {
+  background: var(--color-surface);
+  border: 1px dashed var(--egov-primary-20);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+.comp-card h3 {
+  font-size: var(--text-title);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.swatch {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--egov-gray-30);
+}
+.swatch-label { font-size: 11px; color: var(--color-ink-soft); margin-top: 4px; }
+.hero-mall {
+  background: linear-gradient(135deg, #0b5f66 0%, #16408d 100%);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: clamp(40px, 8vw, 80px) var(--space-6);
+  margin: var(--space-5) 0;
+}
+.hero-mall h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 8px 0 12px;
+}
+.hero-mall p { opacity: 0.9; margin-bottom: 20px; max-width: 36ch; }
+.hero-mall .btn-primary {
+  background: #fff;
+  color: var(--mall-brand);
+}
+.hero-mall .btn-primary:hover { background: var(--egov-gray-10); color: var(--mall-brand); }
+
+@media (max-width: 720px) {
+  .nav { display: none; }
+  .search-field { min-width: 0; flex: 1; }
+  .cart-item { grid-template-columns: 72px 1fr; }
+  .cart-item__price { grid-column: 2; }
+}

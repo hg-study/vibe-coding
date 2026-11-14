@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FORMA — 결제 (Egov 적응)</title>
+  <link rel="stylesheet" href="../Tokens.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="./02_Home.html">FORMA</a>
+      <div class="header-actions">
+        <a class="btn btn-text btn-sm" href="./04_Cart.html">장바구니로</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <ol class="stepper">
+      <li class="is-done">장바구니</li>
+      <li class="is-current">결제</li>
+      <li>완료</li>
+    </ol>
+    <h1 class="page-title">결제</h1>
+
+    <div class="checkout-layout">
+      <div class="stack">
+        <section class="panel">
+          <h2 class="section-title" style="margin-top:0">배송 정보</h2>
+          <div class="field">
+            <label for="receiver">수령인</label>
+            <input class="input" id="receiver" type="text" value="홍길동" />
+          </div>
+          <div class="field">
+            <label for="tel">연락처</label>
+            <input class="input" id="tel" type="tel" value="010-1234-5678" />
+          </div>
+          <div class="field">
+            <label for="addr">주소</label>
+            <input class="input" id="addr" type="text" value="서울시 중구 세종대로 110" />
+          </div>
+          <div class="field">
+            <label for="memo">배송 메모</label>
+            <textarea class="textarea" id="memo" placeholder="문 앞에 놓아 주세요"></textarea>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="section-title" style="margin-top:0">결제 수단</h2>
+          <label class="radio"><input type="radio" name="pay" checked /> 신용/체크카드</label>
+          <label class="radio"><input type="radio" name="pay" /> 간편결제</label>
+          <label class="radio"><input type="radio" name="pay" /> 무통장입금</label>
+          <label class="check" style="margin-top:12px">
+            <input type="checkbox" /> 주문 내용 확인 및 결제 진행에 동의합니다 (필수)
+          </label>
+        </section>
+      </div>
+
+      <aside class="summary">
+        <div class="summary-row"><span>상품 2건</span><span>218,000원</span></div>
+        <div class="summary-row"><span>배송비</span><span>무료</span></div>
+        <div class="summary-total"><span>최종 결제</span><span>218,000원</span></div>
+        <button class="btn btn-primary btn-lg" style="width:100%;margin-top:20px" type="button">결제하기</button>
+        <p class="guide-note" style="margin-top:12px">단계표시기·입력·라디오·체크박스는 Egov 패턴, CTA는 FORMA 브랜드색입니다.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner"><div class="brand">FORMA</div></div>
+  </footer>
+</body>
+</html>

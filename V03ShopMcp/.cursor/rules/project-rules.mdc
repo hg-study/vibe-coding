@@ -1,0 +1,35 @@
+---
+description: 프로젝트 전역 최상위 규칙 (APP_MODE·보안·Git)
+alwaysApply: true
+---
+
+# 프로젝트 전역 규칙
+
+## 실행 모드 (필수 — 작업 전 확인)
+루트 `.env`의 `APP_MODE`를 **먼저 읽는다**. (없으면 `.env.example` 기준, 기본 `development`)
+
+### `APP_MODE=development` — 디자인/로컬 확인
+- **FN은 Docker로 띄우지 않는다.** 디자인·UI 확인은 localhost CRA만 사용한다.
+- 절차: `cd FN` → (필요 시) `npm install` → `npm start` → http://localhost:3000
+- API: `FN/.env.development` → `REACT_APP_API_URL=http://localhost:8080`
+- 백엔드만 필요하면: `docker compose -f docker-compose-local.yml up -d --build` (db/redis/bn, **FN 제외**)
+- 포트 3000이 Docker FN에 점유되면 `docker compose stop fn` 후 `npm start`
+- CSS/디자인 검증은 `npm start` HMR로 한다. FN nginx 이미지로 디자인 확인하지 않는다.
+
+### `APP_MODE=production` — 통합 배포 확인
+- `docker compose up --build -d` (FN 포함 전체)
+- FN API: `FN/.env.production` → `REACT_APP_API_URL=/bn`
+- nginx `mime.types` 포함 여부 확인 (CSS `Content-Type: text/css`)
+
+## 보안
+- `.env`·API 키·비밀번호를 코드·커밋에 넣지 않는다. 템플릿은 `.env.example`만 커밋.
+
+## Git
+- 브랜치·커밋·푸시·PR은 `.cursor/rules/commit-rules.mdc`를 따른다.
+- **이후 모든 기능추가/수정은** `feature/**`·`fix/**` 등 접두사 브랜치에서만 작업한다.
+- 병합은 PR로 `dev`(기본) 또는 사용자/핫픽스·릴리스 시 `main`에 한다.
+- 사용자가 커밋/푸시/PR을 요청하기 전에는 Git 쓰기 작업을 하지 않는다.
+
+## 작업 원칙
+- 문서와 구현이 다르면 문서를 기준으로 맞춘다.
+- 요청 범위 밖의 파일을 임의로 고치지 않는다.

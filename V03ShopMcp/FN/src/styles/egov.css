@@ -1,0 +1,430 @@
+/**
+ * Egov 디자인시스템 → FORMA FN 적응 레이어
+ * 기준: DOCS/Egov/DesignGuide.md · Mockups HTML
+ * 히어로·벤토·상품타일 = FORMA / 폼·포커스·단계·알림·헤더유틸 = Egov
+ */
+:root {
+  --egov-gray-90: #1d1d1d;
+  --egov-gray-70: #555555;
+  --egov-gray-50: #8e8e8e;
+  --egov-gray-40: #c6c6c6;
+  --egov-gray-30: #d8d8d8;
+  --egov-gray-20: #e4e4e4;
+  --egov-gray-10: #f0f0f0;
+  --egov-gray-5: #f8f8f8;
+  --egov-primary-60: #1d56bc;
+  --egov-primary-50: #246beb;
+  --egov-primary-20: #a7c4f7;
+  --egov-primary-10: #d3e1fb;
+  --egov-primary-5: #eff5ff;
+  --egov-danger-50: #eb003b;
+  --egov-danger-5: #feecf0;
+  --egov-success-50: #008a1e;
+  --egov-success-5: #eef7f0;
+  --egov-info-5: #e9f0ff;
+
+  /* 시맨틱 재매핑 (기존 var(--color-*) 호출 유지) */
+  --color-ink: var(--egov-gray-90);
+  --color-ink-soft: var(--egov-gray-70);
+  --color-ink-faint: var(--egov-gray-50);
+  --color-border: var(--egov-gray-30);
+  --color-border-strong: var(--egov-gray-40);
+  --color-surface-sunken: var(--egov-gray-10);
+  --color-link: var(--egov-primary-50);
+  --color-focus: var(--egov-primary-50);
+  --color-danger: var(--egov-danger-50);
+  --color-success: var(--egov-success-50);
+  --radius-sm: 6px;
+}
+
+a:not(.btn):not(.logo):not(.bento__cell):not(.product-tile__media):not(.nav a):not(.icon-btn):not(.section-more):not(.wishlist-item__name):not(.breadcrumb a) {
+  color: var(--color-link);
+}
+a:not(.btn):not(.logo):hover {
+  text-decoration: underline;
+}
+
+.btn {
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.btn-primary:disabled,
+.btn-primary[disabled] {
+  background: var(--egov-gray-20);
+  color: var(--egov-gray-50);
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-secondary {
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  border-color: var(--color-brand-soft);
+}
+.btn-secondary:hover {
+  background: var(--egov-primary-10);
+  border-color: var(--egov-primary-10);
+}
+.btn-outline {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--egov-gray-40);
+}
+.btn-outline:hover {
+  background: var(--egov-gray-5);
+  text-decoration: none;
+}
+.btn-ghost:hover {
+  background: var(--egov-gray-10);
+  color: var(--color-ink);
+}
+
+/* 네비 — Egov hover 면 */
+.nav a {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none !important;
+}
+.nav a:hover,
+.nav a.is-active {
+  background: var(--egov-gray-10);
+  color: var(--color-ink);
+  text-decoration: none !important;
+}
+.site-header.is-hero .nav a:hover,
+.site-header.is-hero .nav a.is-active {
+  background: color-mix(in srgb, var(--color-inverse) 14%, transparent);
+}
+
+/* 검색 — 사각 필드 */
+.site-header .search {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  background: var(--color-surface);
+  min-height: 40px;
+}
+.site-header .search input {
+  border-bottom: none !important;
+  height: 38px;
+}
+.site-header .search:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.site-header.is-hero .search {
+  background: color-mix(in srgb, var(--color-inverse) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-inverse) 40%, transparent);
+}
+
+.header-actions .btn-outline,
+.header-actions .btn-text {
+  text-decoration: none !important;
+}
+.btn-text {
+  background: transparent;
+  border: none;
+  color: var(--color-ink);
+  min-height: 40px;
+  padding: 0 12px;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
+}
+.btn-text:hover {
+  background: var(--egov-gray-10);
+  text-decoration: none;
+}
+.site-header.is-hero .btn-text {
+  color: var(--color-inverse);
+}
+.site-header.is-hero .btn-outline {
+  color: var(--color-inverse);
+  border-color: color-mix(in srgb, var(--color-inverse) 45%, transparent);
+  background: transparent;
+}
+.site-header.is-hero .btn-outline:hover {
+  background: color-mix(in srgb, var(--color-inverse) 14%, transparent);
+}
+
+/* 체크아웃 단계표시기 */
+.checkout-steps {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  counter-reset: step;
+}
+.checkout-steps li {
+  flex: 1;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-faint);
+  padding: 0 0 12px;
+  border-bottom: 3px solid var(--egov-gray-20);
+}
+.checkout-steps li.is-done,
+.checkout-steps li.is-current {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-brand);
+}
+.checkout-steps li.is-current {
+  font-weight: 800;
+}
+
+/* 기존 steps도 동일 톤 */
+.steps {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+}
+.steps li {
+  flex: 1;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-faint);
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--egov-gray-20);
+}
+.steps li.is-current,
+.steps li.is-done {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-brand);
+  font-weight: 800;
+}
+
+/* 알림 */
+.alert {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--egov-gray-5);
+  font-size: var(--text-sm);
+  margin: var(--space-4) 0;
+  line-height: 1.5;
+}
+.alert-info {
+  background: var(--egov-info-5);
+  border-color: var(--egov-primary-20);
+  color: var(--color-ink);
+}
+.alert-success {
+  background: var(--egov-success-5);
+  border-color: #9ed4ab;
+}
+.alert-danger {
+  background: var(--egov-danger-5);
+  border-color: #f5a3b5;
+}
+
+/* 폼 포커스 — Egov primary */
+.field label {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  display: block;
+  margin-bottom: 6px;
+}
+.field input,
+.field select,
+.field textarea {
+  min-height: 48px;
+  border: 1px solid var(--egov-gray-40);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  width: 100%;
+  font: inherit;
+  background: var(--color-surface);
+}
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 0;
+  border-color: var(--egov-primary-50);
+}
+.field .hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-ink-faint);
+}
+.check,
+.radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--text-sm);
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.check input,
+.radio input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--egov-primary-50);
+  flex-shrink: 0;
+}
+
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--egov-gray-40);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  cursor: pointer;
+  background: var(--color-surface);
+}
+.pay-option.is-active {
+  border-color: var(--egov-primary-50);
+  background: var(--egov-primary-5);
+}
+.pay-option input {
+  accent-color: var(--egov-primary-50);
+  width: 18px;
+  height: 18px;
+}
+
+/* 탭 · 아코디언 */
+.egov-tabs {
+  display: flex;
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-border);
+  gap: 0;
+}
+.egov-tabs button {
+  padding: 14px 20px;
+  border: 0;
+  background: transparent;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.egov-tabs button[aria-selected='true'] {
+  color: var(--egov-primary-50);
+  border-bottom-color: var(--egov-primary-50);
+}
+.egov-accordion {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-surface);
+  margin-top: var(--space-4);
+}
+.egov-accordion details + details {
+  border-top: 1px solid var(--color-border);
+}
+.egov-accordion summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.egov-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.egov-accordion .panel-body {
+  padding: 0 20px 16px;
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-4);
+}
+.breadcrumb a {
+  color: var(--color-ink-soft);
+  text-decoration: none !important;
+}
+.breadcrumb a:hover {
+  color: var(--egov-primary-50);
+  text-decoration: underline !important;
+}
+.breadcrumb [aria-current='page'] {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+.summary {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* 푸터 — Egov 다크 아이덴티티 */
+.site-footer {
+  background: var(--egov-gray-90);
+  color: var(--egov-gray-30);
+  border-top: none;
+  margin-top: var(--space-8);
+}
+.site-footer .logo {
+  color: #fff !important;
+}
+.site-footer p {
+  color: var(--egov-gray-40);
+}
+.footer-auth a {
+  color: var(--egov-gray-20) !important;
+  text-decoration: none !important;
+}
+.footer-auth a:hover {
+  color: #fff !important;
+  text-decoration: underline !important;
+}
+
+.auth-panel,
+.account-panel,
+.wishlist-empty,
+.search-empty {
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+  border-radius: var(--radius-sm);
+}
+.auth-panel__actions a {
+  color: var(--egov-primary-50);
+}
+.auth-panel__actions a:hover {
+  color: var(--egov-primary-60);
+}
+
+.label-info {
+  background: var(--egov-primary-5);
+  color: var(--egov-primary-60);
+}
+
+.cart-select-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+}

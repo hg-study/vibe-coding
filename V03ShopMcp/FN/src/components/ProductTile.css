@@ -1,0 +1,22 @@
+/* ProductTile — Mockups 공통 스타일(forma.css) 보완 */
+.product-tile.is-sold .product-tile__media img {
+  opacity: 0.4;
+}
+
+.price-now--sold {
+  color: var(--color-ink-faint);
+}
+
+.product-tile__name {
+  word-break: keep-all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-tile__media img {
+    transition: none;
+  }
+
+  .product-tile:hover .product-tile__media img {
+    transform: none;
+  }
+}
