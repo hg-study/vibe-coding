@@ -11,7 +11,7 @@
 
 ---
 
-### Cursor Basics
+### 바이브 코딩과 Cursor 기초
 - [Cursor Basics 이론](./Theory/01CursorBasics.md)
     - [V01 compose 파일](./V01ShopInit/docker-compose.yml)
     - [상품 컨트롤러](./V01ShopInit/BN/src/main/java/com/example/demo/Controller/ProductController.java)
@@ -19,7 +19,7 @@
     - [PROJECT_RULE.md](./V01ShopInit/PROJECT_RULE.md)
     - [GITBASE.md](./V01ShopInit/GITLOGS/GITBASE.md)
 
-### Cursor Rules
+### Cursor 규칙 파일
 - [Cursor Rules 이론](./Theory/02CursorRules.md)
     - [project-rules.mdc](./V02ShopRules/.cursor/rules/project-rules.mdc)
     - [.env.example](./V02ShopRules/.env.example)
@@ -28,12 +28,12 @@
     - [fn-design.mdc](./V02ShopRules/.cursor/rules/fn-design.mdc)
     - [.cursorignore](./V02ShopRules/.cursorignore)
 
-### MCP
+### MCP로 AI에 도구 연결
 - [MCP 이론](./Theory/03Mcp.md)
     - [mcp.json](./V03ShopMcp/.cursor/mcp.json)
     - [.env.example](./V03ShopMcp/.env.example)
 
-### Design System
+### 디자인 시스템 문서
 - [Design System 이론](./Theory/04DesignSystem.md)
     - [V01 디자인 가이드](./V01ShopInit/DesignGuide.md)
     - [V02 UI/UX 가이드](./V02ShopRules/DOCS/DESIGN/Uiux2026DesignGuide.md)
