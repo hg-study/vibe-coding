@@ -1,3 +1,5 @@
+> 강의에서 제공받은 참고 자료입니다.
+
 # 2026 UI/UX 디자인 가이드 — FORMA 쇼핑몰
 
 이 문서는 `02/` 웹 쇼핑몰 프로젝트의 **화면·스타일·컴포넌트 기준**이다.  
@@ -7,7 +9,7 @@
 - 대상 스택: React 19 + CRA + 순수 CSS(CSS 변수)
 - 토큰/Mockups CSS: [`MockupTokens.css`](./MockupTokens.css)
 - Mockups: [`Mockups/`](./Mockups/) HTML 원본 + PNG
-- 상위 규칙: [`../02RULE.md`](../02RULE.md)
+- 상위 규칙: `../02RULE.md`
 
 ---
 

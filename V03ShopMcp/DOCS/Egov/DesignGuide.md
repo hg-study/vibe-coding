@@ -1,3 +1,5 @@
+> 강의에서 제공받은 참고 자료입니다.
+
 # Egov 디자인시스템 → FORMA 쇼핑몰 적응 가이드
 
 이 문서는 Figma **style guide + component**(TalkToFigma 채널 연결본)에서  
